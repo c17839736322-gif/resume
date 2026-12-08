@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<!--
+============================================================
+  陈星怡 · 数据运营 / 商业分析 方向 网页简历
+  单文件版：HTML + CSS + JS 全部写在 index.html 里，双击即可运行
+------------------------------------------------------------
+  本地预览方式（推荐用 VS Code + Live Server）：
+  1. 用 VS Code 打开这个文件夹：文件 → 打开文件夹
+  2. 左侧扩展面板搜索 "Live Server"（作者 Ritwick Dey），点安装
+  3. 右下角状态栏出现 "Go Live"，点它 → 浏览器自动打开
+     地址一般是 http://127.0.0.1:5500/index.html
+  4. 改完代码保存（Ctrl+S），网页会自动刷新
+------------------------------------------------------------
+  若不想装插件：右键 index.html → 用浏览器打开，也能看，
+  但这样打开时地址是 file://，个别浏览器对打印限制不同。
+============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 移动端适配：让页面宽度等于设备宽度，禁止初始缩放 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陈星怡 · 数据运营 / 商业分析 · 2027 AI+简历</title>
+<meta name="description" content="陈星怡的网页简历：正大杯 520 份样本调研 + 一次深度访谈，每个数字都能打开看口径。">
+
+<!-- 尽早打标记：js 用于启用淡入，type 用于先把标题藏住，免得首帧闪出整句。
+     1.6 秒后无论主脚本跑没跑完都撤掉 type——万一主脚本出错，标题也不会一直隐身 -->
+<script>
+document.documentElement.className += ' js type';
+
+/* 深浅色：在首帧之前就把主题定下来，避免先白一下再变黑。
+   优先用户上次手动选的，其次跟随系统设置 */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('cx_theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+setTimeout(function () {
+  document.documentElement.className = document.documentElement.className
+    .replace(/\btype\b/, '').replace(/\s+/g, ' ').trim();
+}, 1600);
+</script>
+
+<style>
+/* ============================================================
+   1. 设计变量（颜色、字体、动效曲线集中在这里，改配色只改这一段）
+   ============================================================ */
+:root{
+  --ink:#14160f;          /* 主文字：近黑墨色 */
+  --ink-2:#3d4038;        /* 次级文字 */
+  --ink-3:#6b6d62;        /* 说明文字 */
+  --ink-4:#6f7167;        /* 最弱提示（压深到 4.8:1，9px 等宽小字也读得清） */
+  --paper:#f8f6f0;        /* 纸底色 */
+  --card:#fffdf8;         /* 卡片底色 */
+  --green:#0b4a3f;        /* 强调：深绿 */
+  --red:#9e3623;          /* 警示：砖红 */
+  --line:#dfdbd0;         /* 细线 */
+  --line-2:#cdc7b8;       /* 稍重的线 */
+  /* 深色带（首屏、页尾）：两种主题下都保持深底浅字，
+     这样带子里的半透明白字不用跟着主题翻，色阶也始终是「一个深块压一张纸」 */
+  --band:#14160f;
+  --band-fg:#f8f6f0;
+  --tint:#f2efe6;         /* 水色浅带：东盟带、时间轴展开区、提示词框 */
+  --track:rgba(20,22,15,.055);   /* 柱状图轨道底 */
+  --hover:rgba(255,253,248,.7);  /* 表格行悬停 */
+  --glass:rgba(248,246,240,.86); /* 顶栏毛玻璃底 */
+  --glass-2:rgba(248,246,240,.94); /* 悬浮按钮底 */
+  --dot:rgba(20,22,15,.3);       /* 虚线下划线（联系方式） */
+  --green-line:#b9cdc6;   /* 绿色标签的描边 */
+  --red-line:#d9bcb4;     /* 红色标签的描边 */
+  --green-2:rgba(11,74,63,.52);  /* 柱状图中间两档 */
+  --green-3:rgba(11,74,63,.26);  /* 柱状图最低一档 */
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","JetBrains Mono","Consolas",monospace;
+  --ease:cubic-bezier(.22,.68,0,1);
+}
+
+/* ---- 深色模式 ----
+   只换颜色，不换任何尺寸与版式：纸变成暖黑，墨变成米白，
+   绿色提亮到薄荷色（深绿在暗底上会糊成一片），砖红同样提亮一档。
+   每一档都保证与底色的对比度够读：正文 ≥ 11:1，小字 ≥ 7:1，
+   最弱的提示字也 ≥ 4.5:1。 */
+html[data-theme="dark"]{
+  --ink:#f3efe3;
+  --ink-2:#cdc9b9;
+  --ink-3:#a2a493;
+  --ink-4:#8b8e7c;
+  --paper:#14160f;
+  --card:#1b1e16;
+  --green:#63d2b3;
+  --red:#e07a5b;
+  --line:#2b2e25;
+  --line-2:#3a3d32;
+  --band:#0f1109;         /* 比纸再深一档，首屏仍然是「压在最上面的那块」 */
+  --band-fg:#f3efe3;
+  --tint:#1c2017;
+  --track:rgba(243,239,227,.09);
+  --hover:rgba(243,239,227,.055);
+  --glass:rgba(20,22,15,.86);
+  --glass-2:rgba(20,22,15,.94);
+  --dot:rgba(243,239,227,.32);
+  --green-line:#3c5449;
+  --red-line:#6b4438;
+  --green-2:rgba(99,210,179,.55);
+  --green-3:rgba(99,210,179,.28);
+}
+
+/* ============================================================
+   2. 基础重置
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}         /* 锚点跳转平滑滚动 */
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* 版心：最大 1080px，两侧留白 */
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px;}
+@media (max-width:600px){
+  .wrap{padding:0 20px;}               /* 手机上侧边距收窄 */
+}
+
+/* ============================================================
+   3. 顶部固定栏 + 阅读进度条
+   ============================================================ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--glass);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1080px;margin:0 auto;padding:0 40px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;}
+/* 印章：姓氏 */
+.seal{
+  width:28px;height:28px;flex:none;display:grid;place-items:center;
+  border:1.5px solid var(--red);color:var(--red);
+  font-family:var(--serif);font-size:15px;font-weight:700;line-height:1;
+}
+.brand-name{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em;}
+.brand-role{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);
+  padding-left:11px;border-left:1px solid var(--line-2);white-space:nowrap;
+}
+.nav{display:flex;gap:20px;font-size:12.5px;color:var(--ink-2);}
+.nav a{position:relative;padding:2px 0;transition:color .25s;}
+/* 导航悬停：底部细线由中间展开 */
+.nav a::after{
+  content:"";position:absolute;left:50%;bottom:-2px;width:0;height:1px;
+  background:var(--green);transform:translateX(-50%);
+  transition:width .3s var(--ease);
+}
+.nav a:hover{color:var(--green);}
+.nav a:hover::after{width:100%;}
+/* 当前所在章节：底部细线常亮，滚动时由 JS 切换（只改颜色，不占版面） */
+.nav a.active{color:var(--green);}
+.nav a.active::after{width:100%;}
+/* 右侧：导航 + 主题切换按钮（按钮不进导航，免得被当成第八个章节） */
+.topbar-right{display:flex;align-items:center;gap:16px;min-width:0;}
+
+/* 顶部 1px 阅读进度条（JS 里实时改宽度） */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:var(--green);z-index:110;transition:width .1s linear;
+}
+
+/* ============================================================
+   4. 首屏
+   ============================================================ */
+.hero{
+  background:var(--band);color:var(--band-fg);
+  padding:130px 0 60px;
+  /* 细网格纹理：用两层线性渐变叠加，纯 CSS，不用图片 */
+  background-image:
+    linear-gradient(rgba(248,246,240,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(248,246,240,.045) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.eyebrow{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+  color:rgba(248,246,240,.62);margin-bottom:34px;
+}
+.eyebrow i{width:16px;height:1px;background:rgba(248,246,240,.3);display:block;}
+
+/* 首屏两栏：左标题 + 右信息卡；手机上自动堆叠 */
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:start;}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:32px;}
+  .hero{padding:110px 0 48px;}
+}
+
+h1{
+  font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);font-weight:700;
+  line-height:1.32;letter-spacing:-.01em;
+}
+/* 标题里的强调：绿色高亮块（行内渐变，不用绝对定位，换行也安全） */
+.hl{
+  background:linear-gradient(transparent 62%,rgba(31,140,116,.55) 62%);
+  padding:0 2px;
+}
+
+/* ---- 首屏标题逐字出现 ----
+   每个字一个 span，靠透明度一个个亮；高亮块在句子打完那一刻才落下，
+   所以「能被对质」四个字是写完才被划上去的。速度 26ms/字，整句不到 0.6 秒 */
+/* 有 JS 时标题先隐着，等拆字完成再露出来——否则会先闪一整句再逐字重来 */
+html.type .hero h1{visibility:hidden;}
+.hero h1 .ch{opacity:1;}
+.hero h1.typing .ch{opacity:0;}
+.hero h1.typing .ch.on{opacity:1;transition:opacity .16s linear;}
+.hero h1.typing .hl{background:none;}
+/* 跳过提示：绝对定位在标题右上方的空白行（eyebrow 与标题之间），
+   不吃行宽，也不会压住副标题 */
+.hero h1{position:relative;}
+.hero-skip{
+  position:absolute;right:0;top:-22px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  color:rgba(248,246,240,.42);cursor:pointer;
+  transition:opacity .4s var(--ease);
+}
+.hero-skip.off{opacity:0;}
+.hero-lead{
+  margin-top:26px;max-width:640px;
+  font-size:15.5px;line-height:2;color:rgba(248,246,240,.78);
+}
+.hero-lead b{color:var(--band-fg);font-weight:500;}
+
+/* 右侧信息卡 */
+.side{
+  border:1px solid rgba(248,246,240,.18);
+  background:rgba(248,246,240,.03);
+}
+.side-row{
+  padding:13px 18px;border-bottom:1px solid rgba(248,246,240,.1);
+  display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;
+}
+.side-row:last-child{border-bottom:none;}
+.side-k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(248,246,240,.5);}
+.side-v{font-size:12.8px;line-height:1.75;color:rgba(248,246,240,.9);}
+.side-v b{color:#5fd0b4;font-weight:500;}
+
+/* 首屏底部四个数字 */
+.stats{
+  margin-top:62px;display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(248,246,240,.18);
+}
+.stat{padding:28px 26px 0 0;border-right:1px solid rgba(248,246,240,.1);}
+.stat:last-child{border-right:none;}
+.stat-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(248,246,240,.45);}
+.stat-v{
+  font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:700;
+  line-height:1.2;margin:8px 0 6px;letter-spacing:-.02em;
+}
+.stat-v small{font-size:.55em;margin-left:1px;color:rgba(248,246,240,.7);}
+.stat-v em{font-style:normal;color:#5fd0b4;}
+.stat-l{font-size:11.5px;color:rgba(248,246,240,.62);line-height:1.7;}
+@media (max-width:760px){
+  /* 手机上四个数字两列排 */
+  .stats{grid-template-columns:1fr 1fr;margin-top:44px;}
+  .stat{padding:22px 18px 0 0;}
+  .stat:nth-child(2n){border-right:none;padding-right:0;}
+}
+
+/* 手机端顶部栏：隐藏岗位小字，导航改成可横向滑动，避免挤成竖排 */
+@media (max-width:760px){
+  .topbar-in{height:56px;padding:0 18px;gap:12px;}
+  .brand{flex:none;}
+  .brand-name{white-space:nowrap;font-size:15px;}
+  .brand-role{display:none;}
+  .seal{width:24px;height:24px;font-size:13px;border-width:1.2px;}
+  .nav{
+    flex:none;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;
+    gap:15px;font-size:11px;padding-bottom:2px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{white-space:nowrap;flex:none;}
+  /* 手机上导航可以横向滑动，主题按钮固定在右边不吃挤 */
+  .topbar-right{flex:1;justify-content:flex-end;gap:10px;}
+  .nav{min-width:0;}
+  .theme-btn{width:26px;height:26px;font-size:12px;}
+  /* 首屏那行小字：手机上改成两行，去掉中间的分隔线 */
+  .eyebrow{display:grid;gap:3px;font-size:9px;letter-spacing:.1em;}
+  .eyebrow i{display:none;}
+  .hero{padding-top:96px;}
+}
+
+/* ============================================================
+   5. 通用区块标题
+   ============================================================ */
+section{padding:84px 0;}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px;}
+.sec-idx{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);
+  border:1px solid var(--line-2);padding:3px 8px;flex:none;margin-top:6px;
+}
+.sec-t h2{
+  font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:700;
+  line-height:1.4;letter-spacing:-.01em;
+}
+.sec-en{
+  display:block;margin-top:7px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink-4);
+}
+.lede{max-width:760px;color:var(--ink-2);line-height:2;margin-bottom:38px;}
+.lede b{color:var(--ink);font-weight:600;}
+
+/* ============================================================
+   6. 岗位对位：三张卡
+   ============================================================ */
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);}
+/* 岗位卡：用纵向弹性布局，把「另有一条」那行压到卡片底部，三列底边对齐 */
+.fit-card{
+  display:flex;flex-direction:column;
+  padding:26px 24px 30px 0;border-right:1px solid var(--line);
+  transition:background .35s var(--ease),transform .35s var(--ease);
+}
+.fit-card:last-child{border-right:none;padding-right:0;}
+.fit-card+.fit-card{padding-left:24px;}
+/* 悬停效果：卡片轻微上浮 + 底色变暖，不影响文字可读性 */
+.fit-card:hover{
+  background:var(--card);transform:translateY(-4px);
+  box-shadow:0 14px 34px rgba(20,22,15,.07);
+}
+.fit-role{
+  font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:4px;
+}
+.fit-tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-4);}
+.req{margin-top:20px;padding-top:14px;border-top:1px dashed var(--line-2);}
+.req p{font-size:12.8px;color:var(--ink-3);line-height:1.75;}
+.req .ans{
+  display:block;margin-top:6px;font-size:13px;color:var(--ink);
+  line-height:1.8;padding-left:12px;border-left:2px solid var(--green);
+}
+/* 「够得着 / 还差」小标签：让评委一眼看出哪条对上了、哪条没有 */
+.fit-mk{
+  display:inline-block;margin-right:7px;vertical-align:1px;
+  font-family:var(--sans);font-size:9.5px;font-style:normal;letter-spacing:.02em;
+  padding:1px 5px;border:1px solid currentColor;
+}
+.fit-mk.ok{color:var(--green);}
+.fit-mk.gap{color:var(--red);}
+/* 岗位卡的出处行：写明这是哪份公告的原文，不做无出处的引用 */
+.jd-src{
+  margin-top:9px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;
+  color:var(--ink-4);line-height:1.7;
+}
+/* 卡片里补充的一条要求（判不了够不够，但得让人知道我看见了） */
+.jd-x{
+  margin-top:auto;padding-top:11px;border-top:1px dashed var(--line-2);
+  font-size:11.5px;line-height:1.8;color:var(--ink-3);
+}
+.jd-x b{color:var(--ink-2);font-weight:500;}
+/* 三张卡下面的说明：交代这些要求是什么性质，不冒充 JD 原文 */
+.fit-note{
+  margin-top:20px;max-width:820px;padding-left:12px;
+  border-left:2px solid var(--line-2);
+  font-size:11.5px;color:var(--ink-3);line-height:1.9;
+}
+
+/* 岗位筛选条：只看够得着 / 只看还差。
+   被筛掉的条目只淡化、不隐藏——版面不跳，阅读位置也不会丢 */
+.fit-filter{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px;
+}
+.fit-filter>span{
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--ink-4);margin-right:3px;
+}
+.ff{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;
+  padding:4px 10px;cursor:pointer;
+  background:transparent;border:1px solid var(--line-2);color:var(--ink-3);
+  transition:all .25s var(--ease);
+}
+.ff:hover{border-color:var(--green);color:var(--green);}
+.ff.on{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.req{transition:opacity .3s var(--ease);}
+#fit.only-ok .req.gap,
+#fit.only-gap .req:not(.gap){opacity:.3;}
+
+/* ============================================================
+   4.6 「从广西走向东盟」定位带
+        只讲位置和打算，不讲经历——所以做成水色浅带，
+        不抢岗位卡与项目卡的证据地位
+   ============================================================ */
+.asean{background:var(--tint);border-bottom:1px solid var(--line);padding:62px 0 54px;}
+.ase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-bottom:26px;}
+.ase-eyebrow{
+  flex:none;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  color:var(--green);padding:3px 8px;border:1px solid var(--green);
+}
+.asean h2{
+  font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:600;
+  letter-spacing:.02em;margin:0;color:var(--ink);
+}
+.ase-en{
+  flex:none;width:100%;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  color:var(--ink-4);
+}
+.ase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+.ase-cell{padding:0 26px;border-left:1px solid var(--line-2);}
+.ase-cell:first-child{padding-left:0;border-left:0;}
+.ase-k{
+  display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  color:var(--ink-3);margin-bottom:9px;
+}
+.ase-cell p{margin:0;font-size:12.5px;line-height:1.9;color:var(--ink-2);}
+.ase-cell p b{color:var(--ink);font-weight:500;}
+.ase-note{
+  margin-top:26px;padding-top:14px;border-top:1px dashed var(--line-2);
+  font-size:11.5px;line-height:1.8;color:var(--ink-3);
+}
+.ase-note b{color:var(--red);font-weight:500;}
+
+/* ---- 泰语：具体到能念哪三句 ----
+   这一段不是装饰。东盟方向最容易写成一句空话「我学过泰语」，
+   所以干脆把字摆出来：三句，注音、中文并列，读完自己判断这一档够不够。
+   注释里明写「读不懂单证」——边界比形容词可信 */
+.thai{
+  margin-top:26px;padding-top:18px;border-top:1px solid var(--line-2);
+}
+.thai-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px;}
+.thai-k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);}
+.thai-s{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink-4);}
+.thai-list{display:grid;gap:0;}
+.thai-row{
+  display:grid;grid-template-columns:230px 1fr 92px;
+  gap:14px;align-items:baseline;
+  padding:9px 0;border-top:1px dotted var(--line-2);
+}
+.thai-row:first-child{border-top:0;padding-top:0;}
+/* 泰文用东南亚字族兜底：Windows 的 Leelawadee、macOS 的 Thonburi、安卓的 Noto Sans Thai */
+.thai-t{
+  font-family:"Noto Sans Thai","Leelawadee UI","Leelawadee","Thonburi","Tahoma",var(--sans);
+  font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:.01em;
+}
+.thai-r{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--ink-3);line-height:1.8;}
+.thai-c{font-size:12.5px;color:var(--ink-2);text-align:right;}
+.thai-note{
+  margin-top:12px;font-size:11.5px;line-height:1.9;color:var(--ink-3);
+  padding-left:12px;border-left:2px solid var(--red-line);
+}
+.thai-note b{color:var(--ink-2);font-weight:500;}
+@media (max-width:760px){
+  .thai-row{grid-template-columns:1fr;gap:2px;padding:11px 0;}
+  .thai-c{text-align:left;color:var(--ink-3);font-size:11.5px;}
+}
+
+/* 项目卡的五段式结构：背景 / 任务 / 工具 / 结果 / 收获 */
+.five{margin:0 0 24px;}
+.five-row{
+  display:grid;grid-template-columns:100px 1fr;gap:16px;
+  padding:10px 0;border-top:1px dotted var(--line-2);
+}
+.five-row:first-child{border-top:0;padding-top:0;}
+.five-row dt{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;
+  color:var(--ink-3);line-height:1.6;padding-top:2px;
+}
+.five-row dd{margin:0;font-size:12.5px;line-height:1.9;color:var(--ink-2);}
+.five-row dd b{color:var(--ink);font-weight:500;}
+
+@media (max-width:760px){
+  .asean{padding:46px 0 40px;}
+  .ase-grid{grid-template-columns:1fr;gap:18px;}
+  .ase-cell{padding:0 0 0 14px;border-left:1px solid var(--line-2);}
+  .ase-cell:first-child{padding-left:14px;}
+  .five-row{grid-template-columns:1fr;gap:4px;}
+}
+@media (max-width:860px){
+  .fit{grid-template-columns:1fr;}
+  .fit-card{border-right:none;border-bottom:1px solid var(--line);padding:24px 0 26px!important;transform:none!important;}
+  .fit-card:last-child{border-bottom:none;}
+}
+
+/* ============================================================
+   7. 经历时间轴
+   ============================================================ */
+.timeline{position:relative;padding-left:34px;}
+/* 竖线 */
+.timeline::before{
+  content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;
+  background:var(--line-2);
+}
+.tl-item{position:relative;padding-bottom:38px;}
+.tl-item:last-child{padding-bottom:0;}
+/* 节点圆点 */
+.tl-dot{
+  position:absolute;left:-33px;top:8px;width:15px;height:15px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--ink-2);
+}
+.tl-dot.on{background:var(--green);border-color:var(--green);}
+.tl-dot.next{background:transparent;border:1px dashed var(--ink-4);}
+.tl-when{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--green);
+}
+.tl-title{
+  font-family:var(--serif);font-size:18px;font-weight:700;margin:6px 0 8px;line-height:1.5;
+}
+.tl-desc{font-size:13.2px;color:var(--ink-2);line-height:1.9;max-width:720px;}
+.tl-desc b{color:var(--ink);font-weight:600;}
+.tl-meta{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;
+}
+.chip{
+  font-family:var(--mono);font-size:9px;letter-spacing:.06em;
+  border:1px solid var(--line-2);padding:2px 8px;color:var(--ink-3);
+}
+
+/* ---- 7-b 时间轴的两件事：从侧面滑进来、点卡片再展开 ----
+   滑入只在「进视野」时动一次；展开是把摘要下面那块藏着的详情放出来 */
+.tl-item{
+  cursor:pointer;
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+/* 从左侧滑进来：盖过 .reveal 的「向上 18px」，改成横向 30px */
+html.js .tl-item.reveal{transform:translateX(-30px);}
+html.js .tl-item.reveal.in{transform:none;}
+.tl-item:hover .tl-title{color:var(--green);}
+.tl-item:hover .tl-dot{border-color:var(--green);}
+.tl-title{transition:color .3s var(--ease);}
+.tl-dot{transition:background .3s,border-color .3s;}
+
+/* 分类标签：教育 / 竞赛 / 实践 / 计划 */
+.tl-kind{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+  padding:1px 6px;margin-left:7px;border:1px solid var(--line-2);
+  color:var(--ink-3);vertical-align:1px;
+}
+.tl-kind[data-k="教育"]{color:var(--green);border-color:var(--green-line);}
+.tl-kind[data-k="竞赛"]{color:var(--red);border-color:var(--red-line);}
+.tl-kind[data-k="计划"]{color:var(--ink-4);border-style:dashed;}
+
+/* 展开后多出来的详情：跟摘要同一列，左边一条绿线表明这是「细读区」 */
+.tl-more{
+  display:none;margin-top:14px;padding:14px 18px 4px;
+  background:var(--tint);border-left:2px solid var(--green);
+}
+.tl-item.open .tl-more{display:block;animation:tlOpen .32s var(--ease);}
+@keyframes tlOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tl-row{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line-2);}
+.tl-row:last-child{border-bottom:none;}
+.tl-row dt{font-family:var(--mono);font-size:9px;letter-spacing:.11em;color:var(--ink-4);padding-top:3px;}
+.tl-row dd{margin:0;font-size:12.4px;line-height:1.85;color:var(--ink-2);}
+.tl-row dd b{color:var(--ink);font-weight:500;}
+
+/* 卡片底的展开提示 */
+.tl-toggle{
+  display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-4);
+  transition:color .3s var(--ease);
+}
+.tl-toggle em{font-style:normal;display:inline-block;transition:transform .3s var(--ease);}
+.tl-item.open .tl-toggle{color:var(--green);}
+.tl-item.open .tl-toggle em{transform:rotate(180deg);}
+.tl-item:focus-visible{outline:2px solid var(--green);outline-offset:6px;}
+
+@media (max-width:600px){
+  .tl-row{grid-template-columns:1fr;gap:3px;}
+  .tl-more{padding:12px 14px 4px;}
+}
+
+/* ============================================================
+   8. 项目卡片（两块大卡）
+   ============================================================ */
+.projects{display:grid;grid-template-columns:1fr;gap:26px;}
+.proj{
+  background:var(--card);border:1px solid var(--line);
+  padding:32px 34px;position:relative;overflow:hidden;
+  transition:box-shadow .4s var(--ease),transform .4s var(--ease),border-color .4s;
+}
+.proj:hover{
+  transform:translateY(-3px);border-color:var(--line-2);
+  box-shadow:0 20px 46px rgba(20,22,15,.09);
+}
+/* 卡片左上角的强调竖条，悬停时变绿 */
+.proj::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--red);transition:background .4s;
+}
+.proj:hover::before{background:var(--green);}
+.proj-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;}
+.proj-kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--red);}
+.proj-date{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-4);}
+.proj h3{
+  font-family:var(--serif);font-size:clamp(19px,2.3vw,25px);font-weight:700;
+  line-height:1.5;margin:12px 0 14px;
+}
+.proj-desc{color:var(--ink-2);line-height:2;font-size:14px;}
+.proj-desc b{color:var(--ink);font-weight:600;}
+
+/* 卡片内的四个小指标 */
+.mini{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:24px;}
+.mini-cell{padding:18px 14px 0 0;border-right:1px solid var(--line);}
+.mini-cell:last-child{border-right:none;}
+.mini-v{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;}
+.mini-v small{font-size:.55em;color:var(--ink-3);margin-left:2px;letter-spacing:0;}
+.mini-k{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.6;}
+@media (max-width:700px){
+  .mini{grid-template-columns:1fr 1fr;}
+  .mini-cell{padding:16px 12px 0 0;}
+  .mini-cell:nth-child(2n){border-right:none;padding-right:0;}
+  .proj{padding:26px 22px;}
+}
+
+/* 可展开的「口径」区块：用原生 details，无需 JS */
+details{
+  margin-top:22px;border-top:1px dashed var(--line-2);padding-top:14px;
+}
+summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--green);
+  display:flex;align-items:center;gap:8px;padding:2px 0;
+}
+summary::-webkit-details-marker{display:none;}
+/* 小三角：展开时旋转 90 度 */
+summary .ico{
+  width:14px;height:14px;display:grid;place-items:center;
+  border:1px solid var(--line-2);font-size:9px;transition:transform .3s var(--ease);
+}
+details[open] summary .ico{transform:rotate(90deg);}
+.det-body{margin-top:14px;display:grid;gap:12px;}
+.det-row{
+  display:grid;grid-template-columns:96px 1fr;gap:14px;
+  font-size:12.6px;line-height:1.85;color:var(--ink-2);
+}
+.det-row dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);padding-top:3px;}
+.det-row dd{color:var(--ink-2);}
+.det-row dd b{color:var(--ink);font-weight:600;}
+@media (max-width:600px){
+  .det-row{grid-template-columns:1fr;gap:2px;}
+}
+
+/* ============================================================
+   8.5 渠道柱状图：纯 CSS 画，不用图片，打印和缩放都清晰
+       柱长按最高值归一，读的是「差距」不是绝对高度
+   ============================================================ */
+.chart{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;}
+.chart-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px 14px;flex-wrap:wrap;margin-bottom:16px;
+}
+.chart-t{font-family:var(--serif);font-size:14.5px;font-weight:700;}
+.chart-s{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-4);}
+.bars{display:grid;gap:10px;}
+/* 一行 = 标签 + 轨道 + 数值 */
+.bar-row{display:grid;grid-template-columns:66px 1fr 62px;gap:12px;align-items:center;}
+.bar-k{font-size:12px;color:var(--ink-2);}
+.bar-track{
+  display:block;height:14px;background:var(--track);
+  position:relative;overflow:hidden;
+}
+.bar-fill{display:block;height:100%;background:var(--green);}
+.bar-fill.mid{background:var(--green-2);}    /* 中间两档：同色系降一档 */
+.bar-fill.low{background:var(--green-3);}    /* 最低那档：最淡，一眼看出短板 */
+.bar-v{font-family:var(--mono);font-size:11px;color:var(--ink);text-align:right;}
+.chart-foot{margin-top:14px;font-size:11.5px;color:var(--ink-3);line-height:1.85;}
+.chart-foot b{color:var(--ink);font-weight:600;}
+@media (max-width:600px){
+  .bar-row{grid-template-columns:52px 1fr 54px;gap:9px;}
+  .bar-k{font-size:11px;}
+}
+
+/* ============================================================
+   9. AI 使用说明
+   ============================================================ */
+.ai-table{
+  width:100%;border-collapse:collapse;font-size:12.8px;
+  margin-top:6px;
+}
+.ai-table th{
+  text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  font-weight:400;color:var(--ink-3);
+  border-bottom:1px solid var(--ink);padding:0 14px 9px 0;
+}
+.ai-table td{
+  border-bottom:1px solid var(--line);padding:15px 14px 15px 0;
+  vertical-align:top;line-height:1.8;color:var(--ink-2);
+}
+.ai-table td:first-child{
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink);white-space:nowrap;
+}
+.ai-table td b{color:var(--ink);font-weight:600;}
+.ai-mob{display:none;}   /* 手机版内容：桌面端隐藏 */
+/* 表格在手机上会太挤，改成卡片式堆叠 */
+@media (max-width:700px){
+  .ai-table,.ai-table th{display:none;}
+  .ai-mob{display:grid;gap:16px;margin-top:8px;}
+}
+
+/* ============================================================
+   9.5 AI 三栏对照：原话 / 驳回理由 / 改成什么
+       评分表要的是「核验、取舍、改进效果」，结论不如实物
+   ============================================================ */
+.ait{margin-top:20px;border-top:1px solid var(--ink);}
+.ait-row{
+  display:grid;grid-template-columns:1.05fr 1fr 1fr;
+  border-bottom:1px solid var(--line);
+  transition:background .3s;
+}
+.ait-row:hover{background:var(--hover);}
+/* 三栏共用内边距，栏间用竖线分隔 */
+.ait-row>span{padding:15px 16px 15px 0;font-size:12.6px;line-height:1.8;color:var(--ink-2);}
+.ait-row>span+span{padding-left:16px;border-left:1px solid var(--line);}
+/* 表头：等宽小字，弱色 */
+.ait-head>span{
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--ink-3);padding:0 16px 9px 0;
+}
+.ait-head>span+span{padding-left:16px;color:var(--ink-3);}
+.ait-q{color:var(--ink-3);}         /* AI 的原话：灰一点，表示不是我的字 */
+.ait-r b{color:var(--ink);font-weight:600;}
+.ait-a{color:var(--ink);}           /* 最后落地的那句：最黑，视觉重心在这 */
+.ait-a b{font-weight:600;}
+/* 手机端：三栏改成上下三段，每段前面补一个小标题 */
+@media (max-width:760px){
+  .ait-head{display:none;}
+  .ait-row{grid-template-columns:1fr;}
+  .ait-row>span{padding:13px 0;}
+  .ait-row>span+span{border-left:none;border-top:1px dashed var(--line-2);padding-left:0;}
+  .ait-row>span::before{
+    content:attr(data-k);display:block;margin-bottom:4px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-4);
+  }
+}
+
+/* 提示词原文框：用等宽字体，说明「我怎么跟模型说话」 */
+.prompt{
+  margin-top:26px;border:1px solid var(--line-2);
+  background:var(--tint);padding:18px 20px;
+}
+.prompt-k{
+  display:block;margin-bottom:9px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--green);
+}
+.prompt pre{
+  font-family:var(--mono);font-size:11.8px;line-height:1.95;
+  color:var(--ink-2);white-space:pre-wrap;word-break:break-word;
+}
+
+/* 小节标题（AI 章节内部用，比 h2 轻一档） */
+.sub-head{margin-top:46px;}
+.sub-k{
+  display:block;margin-bottom:7px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--red);
+}
+.sub-head h3{
+  font-family:var(--serif);font-size:clamp(17px,2.1vw,21px);font-weight:700;
+  line-height:1.5;letter-spacing:-.01em;
+}
+
+/* ============================================================
+   10. 三轮修改
+   ============================================================ */
+.rounds{display:grid;gap:0;border-top:1px solid var(--ink);}
+.round{
+  display:grid;grid-template-columns:110px 1fr 1fr;gap:26px;
+  padding:24px 0;border-bottom:1px solid var(--line);
+  transition:background .3s;
+}
+.round:hover{background:var(--hover);}
+.round-n{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--red);padding-top:4px;}
+.round-n i{display:block;font-style:normal;color:var(--ink-4);font-size:9px;margin-top:4px;}
+.round-k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3);display:block;margin-bottom:5px;}
+.round-p{font-size:12.8px;line-height:1.85;color:var(--ink-2);}
+.round-p b{color:var(--ink);font-weight:600;}
+@media (max-width:760px){
+  .round{grid-template-columns:1fr;gap:10px;padding:20px 0;}
+}
+
+/* ============================================================
+   11. 创意说明
+   ============================================================ */
+.statement{
+  border:1px solid var(--ink);background:var(--card);
+  padding:40px 42px;position:relative;
+}
+/* 左上角引号装饰 */
+.statement::before{
+  content:"“";position:absolute;left:16px;top:6px;
+  font-family:var(--serif);font-size:56px;line-height:1;color:var(--line-2);
+}
+.statement p{
+  font-family:var(--serif);font-size:16.5px;line-height:2.1;color:var(--ink);
+  position:relative;z-index:1;
+}
+.statement p b{color:var(--red);font-weight:700;}
+.statement-foot{
+  margin-top:22px;padding-top:14px;border-top:1px dashed var(--line-2);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-4);
+}
+/* 字数由脚本数出来：改一句话，这里跟着变，不会出现「写了 200 字却说 180」 */
+.statement-foot em{font-style:normal;color:var(--ink-2);}
+@media (max-width:600px){
+  .statement{padding:30px 22px;}
+  .statement p{font-size:15px;line-height:2;}
+}
+
+/* ============================================================
+   12. 页尾
+   ============================================================ */
+footer{background:var(--band);color:var(--band-fg);padding:56px 0 40px;}
+.ft-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+.ft-name{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.04em;}
+.ft-sub{font-size:12px;color:rgba(248,246,240,.6);line-height:1.9;margin-top:10px;}
+.ft-c{display:grid;gap:8px;font-size:12.5px;color:rgba(248,246,240,.85);}
+.ft-c span{display:flex;gap:10px;align-items:baseline;}
+.ft-c i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(248,246,240,.45);width:56px;}
+.ft-bot{
+  margin-top:38px;padding-top:18px;border-top:1px solid rgba(248,246,240,.15);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(248,246,240,.45);
+}
+
+/* ============================================================
+   12.5 联系方式：邮箱点一下复制，电话点一下拨打
+        只加虚线下划线与指针，不加图标，不改变任何排版尺寸
+   ============================================================ */
+.cp{
+  color:inherit;text-decoration:none;
+  border-bottom:1px dotted var(--dot);   /* 浅色区域的下划线 */
+  cursor:pointer;transition:color .22s var(--ease),border-color .22s var(--ease);
+}
+.cp:hover{color:var(--green);border-bottom-color:var(--green);}
+.cp:focus-visible{outline:1px solid var(--green);outline-offset:2px;}
+/* 深色区域（首屏信息卡、页尾）换成半透明白线，悬停用首屏的暖橙 */
+.on-dark .cp{border-bottom-color:rgba(248,246,240,.3);}
+.on-dark .cp:hover{color:#e79a72;border-bottom-color:#e79a72;}
+
+/* 复制成功的提示：不做浮层，直接把刚点的那段文字临时换成「已复制」，
+   1.4 秒后还原——不遮任何一行字，也不会把相邻的联系方式盖住 */
+.cp.copied{color:var(--green);border-bottom-color:var(--green);}
+.on-dark .cp.copied{color:#e79a72;border-bottom-color:#e79a72;}
+
+/* 只有复制失败时才用这块提示（底部居中，浅底 + 细边 + 投影） */
+.toast{
+  position:fixed;left:50%;bottom:110px;z-index:130;
+  transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  background:var(--card);color:var(--ink);border:1px solid var(--ink);
+  box-shadow:0 8px 24px rgba(20,22,15,.22);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  padding:8px 14px;white-space:nowrap;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* ============================================================
+   13. 悬浮按钮：下载 PDF / 返回顶部
+   ============================================================ */
+.fab{
+  position:fixed;right:26px;bottom:26px;z-index:120;
+  display:flex;flex-direction:column;gap:10px;align-items:flex-end;
+}
+/* 通用按钮样式 */
+.fab-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border:1px solid var(--line-2);
+  background:var(--glass-2);color:var(--ink-2);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:all .3s var(--ease);
+}
+.fab-btn:hover{border-color:var(--green);color:var(--green);background:var(--card);}
+.fab-btn.primary{border-color:var(--green);color:var(--green);}
+.fab-btn.primary:hover{background:var(--green);color:var(--paper);}
+/* 对质模式按钮：开启后整颗变深墨底，与另外两颗区分开 */
+#traceBtn em{font-style:normal;}
+#traceBtn .tb-dot{color:var(--red);}
+#traceBtn .tb-n{color:var(--ink-4);font-size:9px;}
+#traceBtn.on{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+#traceBtn.on .tb-dot{color:#e79a72;}
+#traceBtn.on .tb-n{color:rgba(248,246,240,.6);}
+/* 返回顶部：默认隐藏，滚过 600px 才出现（JS 控制 show 类） */
+#toTop{opacity:0;pointer-events:none;transform:translateY(10px);}
+#toTop.show{opacity:1;pointer-events:auto;transform:none;}
+@media (max-width:600px){
+  .fab{right:16px;bottom:16px;}
+  .fab-btn{padding:9px 12px;font-size:9px;}
+}
+
+/* ============================================================
+   14. 滚动动画：只在「有 JS」时启用，避免无脚本时内容消失
+   ============================================================ */
+html.js .reveal{opacity:0;transform:translateY(18px);}
+html.js .reveal.in{
+  opacity:1;transform:none;
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+/* 尊重系统「减少动态效果」设置：关闭所有动画 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  html.js .reveal{opacity:1;transform:none;}
+  html{scroll-behavior:auto;}
+}
+
+/* 首屏底部入口条：对质模式的主入口放在这里，
+   因为评委不会去猜右下角的小按钮是干什么的——机关要明说 */
+.hero-hint{
+  margin-top:30px;padding-top:18px;
+  border-top:1px dashed rgba(248,246,240,.22);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+  font-size:12.5px;line-height:1.85;color:rgba(248,246,240,.66);
+}
+.hero-hint b{color:var(--band-fg);font-weight:500;}
+/* 说明文字整段包成一个块：手机上不会断成「→ 看它…」这种孤儿行 */
+.hero-hint .hh-t{flex:1 1 300px;min-width:0;color:rgba(248,246,240,.66);}
+.hero-hint .hh-t i{font-style:normal;color:#e79a72;}   /* 标记符号：与首屏 ◎ 同色 */
+.hero-hint .hint-btn{
+  flex:none;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;cursor:pointer;
+  border:1px solid rgba(231,154,114,.55);background:transparent;
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e79a72;
+  transition:all .3s var(--ease);
+}
+.hero-hint .hint-btn:hover{background:rgba(231,154,114,.14);border-color:#e79a72;}
+/* 已开启时按钮变实心，跟右下角那颗按钮状态一致 */
+body.trace .hero-hint .hint-btn{background:#e79a72;border-color:#e79a72;color:#14160f;}
+
+/* ============================================================
+   14.5 对质模式：每个关键数字旁边挂一个可点的小标记
+        点开后从右侧滑出「它是什么 / 来自哪里 / 口径怎么定 / 最可能错在哪」
+   ============================================================ */
+/* 数字右上角的小圆点标记：平时很淡，开启对质模式后变红并轻微呼吸 */
+.tr{
+  font-style:normal;font-family:var(--mono);font-size:9px;
+  vertical-align:super;margin-left:3px;line-height:1;
+  cursor:pointer;color:var(--red);opacity:.25;
+  user-select:none;transition:opacity .3s var(--ease);
+}
+.tr:hover{opacity:1;}
+/* 深色首屏上的标记要换浅一号的砖红，否则看不清 */
+.hero .tr{color:#d3855f;opacity:.4;}
+body.trace .tr{opacity:1;animation:trPulse 2.6s infinite;}
+body.trace .hero .tr{color:#e79a72;}
+@keyframes trPulse{            /* 呼吸只用 text-shadow，不改变布局，不干扰阅读 */
+  0%,100%{text-shadow:0 0 0 rgba(158,54,35,0);}
+  50%{text-shadow:0 0 7px rgba(158,54,35,.5);}
+}
+
+/* 半透明遮罩：点一下空白处就能关掉抽屉 */
+#traceMask{
+  position:fixed;inset:0;background:rgba(20,22,15,.34);z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+#traceMask.on{opacity:1;pointer-events:auto;}
+
+/* 右侧抽屉：桌面 420px，手机 92%（最多 420） */
+#traceDrawer{
+  position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;z-index:210;
+  background:var(--paper);border-left:1px solid var(--ink);
+  transform:translateX(102%);transition:transform .45s var(--ease);
+  display:flex;flex-direction:column;overflow-y:auto;
+  box-shadow:-24px 0 60px rgba(20,22,15,.16);
+}
+#traceDrawer.on{transform:none;}
+
+/* 抽屉头：编号 + 大数字 + 名称 */
+.td-head{
+  padding:26px 30px 18px;border-bottom:1px solid var(--ink);
+  position:sticky;top:0;background:var(--paper);z-index:2;
+}
+.td-k{
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--red);
+  display:block;margin-bottom:12px;
+}
+.td-num{
+  font-family:var(--serif);font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.02em;
+}
+.td-num small{font-size:15px;margin-left:2px;color:var(--ink-3);}
+.td-name{font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.7;}
+/* 关闭按钮 */
+.td-close{
+  position:absolute;top:20px;right:22px;width:28px;height:28px;
+  border:1px solid var(--line-2);display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-3);font-size:13px;background:transparent;
+  transition:.25s;
+}
+.td-close:hover{border-color:var(--red);color:var(--red);}
+
+/* 抽屉正文：四个小节 */
+.td-body{padding:4px 30px 40px;}
+.td-f{padding:20px 0;border-bottom:1px dashed var(--line-2);}
+.td-f:last-child{border-bottom:none;}
+.td-fk{
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  color:var(--green);display:block;margin-bottom:7px;
+}
+.td-f.warn .td-fk{color:var(--red);}
+.td-fp{font-size:12.6px;color:var(--ink-2);line-height:1.85;}
+.td-foot{
+  margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+  font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+  color:var(--ink-4);line-height:1.9;
+}
+/* 抽屉底部的「上一条 / 下一条」：一次点开就能顺着看完 10 个数字 */
+.td-nav{
+  margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.td-nb{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;
+  padding:6px 10px;cursor:pointer;background:transparent;
+  border:1px solid var(--line-2);color:var(--ink-2);
+  transition:all .25s var(--ease);
+}
+.td-nb:hover{border-color:var(--green);color:var(--green);}
+.td-idx{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4);
+}
+/* ============================================================
+   14-b 能力 ← 证据（在 01 岗位对位里）
+        点一条能力，下面换成它对应的那段经历；没有形容词，只有做了什么
+   ============================================================ */
+.sk{margin-top:46px;padding-top:30px;border-top:1px solid var(--line-2);}
+.sk-hd{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px;}
+.sk-en{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);white-space:nowrap;}
+.sk-hd p{margin:0;max-width:720px;font-size:12.6px;line-height:1.9;color:var(--ink-2);}
+.sk-tabs{display:flex;flex-wrap:wrap;gap:6px;}
+.sk-tab{
+  appearance:none;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:baseline;gap:8px;
+  padding:8px 12px;border:1px solid var(--line-2);
+  font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
+  transition:color .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
+}
+.sk-tab em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.08em;color:var(--ink-4);}
+.sk-tab:hover{border-color:var(--green);color:var(--green);}
+.sk-tab.on{background:var(--ink);border-color:var(--ink);color:var(--card);}
+.sk-tab.on em{color:#a9bdb3;}
+.sk-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+.sk-body{margin-top:-1px;border:1px solid var(--ink);background:var(--card);}
+.sk-pane{display:none;padding:22px 24px 16px;}
+.sk-pane.on{display:block;animation:skIn .3s var(--ease);}
+@keyframes skIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sk-cap{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.sk-cap b{font-family:var(--serif);font-size:15px;color:var(--ink);}
+.sk-cap span{font-size:12px;color:var(--ink-3);}
+.sk-row{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);}
+.sk-row:last-child{border-bottom:none;padding-bottom:0;}
+.sk-row dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--ink-4);padding-top:3px;}
+.sk-row dd{margin:0;font-size:12.8px;line-height:1.9;color:var(--ink-2);}
+.sk-row dd b{color:var(--ink);font-weight:500;}
+@media (max-width:600px){
+  .sk-row{grid-template-columns:1fr;gap:3px;}
+  .sk-pane{padding:18px 16px 12px;}
+  .sk-hd p{font-size:12.2px;}
+}
+
+@media (max-width:600px){
+  .td-head{padding:22px 22px 16px;}
+  .td-body{padding:2px 22px 34px;}
+  .td-num{font-size:32px;}
+}
+
+/* ============================================================
+   15. 打印样式：点「下载 PDF」后按这套规则排版
+       浏览器打印对话框里选「另存为 PDF」即可
+   ============================================================ */
+/* ============================================================
+   14.9 深色模式的几处局部调整
+        变量换不到的地方（半透明叠加、实心按钮上的字）单独补
+   ============================================================ */
+html[data-theme="dark"] .hl{
+  /* 深底上不用整块高亮：米白字压在色块上会糊，改成一道下划线，
+     像笔在句尾划了一下，字还是字 */
+  background:linear-gradient(transparent 87%,rgba(99,210,179,.62) 87%);
+}
+html[data-theme="dark"] .sk-tab.on em{color:#5f7568;}      /* 米白胶囊上的小字改深一档 */
+html[data-theme="dark"] #traceBtn.on .tb-n{color:rgba(20,22,15,.55);}
+html[data-theme="dark"] #traceMask{background:rgba(0,0,0,.52);}
+html[data-theme="dark"] .fit-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.5);}
+html[data-theme="dark"] .proj:hover{box-shadow:0 20px 46px rgba(0,0,0,.55);}
+html[data-theme="dark"] .toast{box-shadow:0 8px 24px rgba(0,0,0,.6);}
+html[data-theme="dark"] #traceDrawer{box-shadow:-24px 0 60px rgba(0,0,0,.7);}
+/* 深色下首屏与页尾和纸底只差一档，补一条极细的亮线把「带子」托出来 */
+html[data-theme="dark"] .hero{border-bottom:1px solid rgba(243,239,227,.14);}
+html[data-theme="dark"] footer{border-top:1px solid rgba(243,239,227,.14);}
+
+/* 主题切换按钮：只画一个半圆符号，不占导航的位置 */
+.theme-btn{
+  flex:none;width:28px;height:28px;display:grid;place-items:center;
+  background:transparent;border:1px solid var(--line-2);color:var(--ink-3);
+  font-family:var(--mono);font-size:13px;line-height:1;cursor:pointer;
+  transition:color .25s var(--ease),border-color .25s var(--ease);
+}
+.theme-btn:hover{color:var(--green);border-color:var(--green);}
+.theme-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+
+/* ============================================================
+   15. 打印样式：点「下载 PDF」后按这套规则排版
+       浏览器打印对话框里选「另存为 PDF」即可
+   ============================================================ */
+@media print{
+  @page{margin:14mm 12mm;}
+  /* 纸上永远走浅色那一套：停在深色模式时按 Ctrl+P，也不会印出一叠黑纸 */
+  :root,html[data-theme="dark"]{
+    --ink:#14160f;--ink-2:#3d4038;--ink-3:#6b6d62;--ink-4:#9a9b90;
+    --paper:#fff;--card:#fff;--band:#fff;--band-fg:#111;
+    --tint:#fff;--track:#e9e6dc;--hover:#fff;--dot:rgba(20,22,15,.3);
+    --line:#dfdbd0;--line-2:#cdc7b8;
+    --green:#0b4a3f;--red:#9e3623;
+    --green-line:#b9cdc6;--red-line:#d9bcb4;
+    --green-2:rgba(11,74,63,.52);--green-3:rgba(11,74,63,.26);
+  }
+  body{background:#fff;font-size:10.2pt;zoom:.86;}
+  .theme-btn{display:none!important;}
+  /* 隐藏所有交互元素与深色背景 */
+  .topbar,.progress,.fab,.nav,.toast{display:none!important;}
+  /* 逐字出现的标题：纸上直接给全句，别让某个字漏印 */
+  .hero-skip{display:none!important;}
+  .hero h1 .ch{opacity:1!important;}
+  html.type .hero h1{visibility:visible!important;}
+  /* 打印时隐藏对质模式相关的一切：标记点、抽屉、遮罩、提示行 */
+  .tr,#traceMask,#traceDrawer,.hero-hint{display:none!important;}
+  .hero{background:#fff!important;color:#111!important;padding:0 0 24px!important;border-bottom:1px solid #bbb;}
+  .hero-lead,.side-v,.stat-l{color:#333!important;}
+  .hero-lead b,.side-v b{color:#111!important;}
+  .hl{background:none!important;border-bottom:1.5px solid #0b4a3f;}
+  .side{border-color:#ccc!important;background:none!important;}
+  .side-row{border-color:#ddd!important;}
+  .side-k,.stat-tag{color:#666!important;}
+  .stats{border-color:#bbb!important;}
+  .stat{border-color:#ddd!important;}
+  .stat-v small{color:#444!important;}
+  section{padding:22px 0;page-break-inside:auto;}
+  /* 卡片不要被从中间切断 */
+  .proj,.fit-card,.statement,.round{page-break-inside:avoid;}
+  .sec-head{page-break-after:avoid;}
+  .proj:hover{transform:none;box-shadow:none;}
+  .reveal{opacity:1!important;transform:none!important;}
+  footer{background:#fff!important;color:#111!important;padding:20px 0 0;}
+  .ft-name{font-size:18pt;}
+  .ft-sub,.ft-c,.ft-bot{color:#444!important;}
+  .ft-c i{color:#666!important;}
+  .ft-bot{border-color:#ccc!important;}
+  /* 打印时宽约 700px，会误触发手机断点，这里强制恢复多列 */
+  .fit{grid-template-columns:repeat(3,1fr)!important;}
+  .fit-card{padding:0 16px 16px 0!important;border-right:1px solid #ddd!important;}
+  .fit-card+.fit-card{padding-left:16px!important;}
+  .fit-card:last-child{padding-right:0!important;border-right:none!important;}
+  /* 能力 ← 证据：选项卡在纸上没用，六段全摊开，评委会看到完整证据链 */
+  .sk{padding-top:18px!important;margin-top:26px!important;}
+  .sk-tab{display:none!important;}
+  .sk-body{border-color:#bbb!important;}
+  .sk-pane{display:block!important;padding:12px 16px 10px!important;break-inside:avoid;}
+  .sk-pane+.sk-pane{border-top:1px solid #ddd;}
+  .sk-cap{padding-bottom:6px!important;}
+  .sk-row{padding:6px 0!important;grid-template-columns:76px 1fr!important;gap:12px!important;}
+  /* 时间轴：纸上不能「点开」，所以详情全部摊开、展开提示与手势去掉 */
+  .tl-item{cursor:default!important;}
+  .tl-more{display:block!important;background:#f7f5ef!important;padding:8px 14px 2px!important;}
+  .tl-toggle{display:none!important;}
+  .mini{grid-template-columns:repeat(4,1fr)!important;}
+  .mini-cell{padding:10px 10px 0 0!important;}
+  .stats{grid-template-columns:repeat(4,1fr)!important;}
+  .stat{padding:14px 14px 0 0!important;border-right:1px solid #ddd!important;}
+  .round{grid-template-columns:86px 1fr 1fr!important;gap:16px!important;}
+  .ai-mob{display:none!important;}
+  .proj{padding:20px 22px!important;}
+  .statement{padding:24px 26px!important;}
+  /* 深色底上的浅色文字，打印时必须转成深色 */
+  .eyebrow{color:#666!important;}
+  .eyebrow i{background:#bbb!important;}
+  h1,.stat-v,.stat-v em{color:#111!important;}
+  .stat-v em{color:#0b4a3f!important;}
+  .stat-v small{color:#444!important;}
+
+  /* 打印时把折叠的「口径」全部展开（JS 里也有 beforeprint 兜底） */
+  details{page-break-inside:avoid;}
+  details[open] .det-body{display:grid;}
+
+  /* 图表与 AI 对照表：打印时保住结构，也保住柱子底色 */
+  .chart,.ait,.prompt{page-break-inside:avoid;}
+  .bar-fill,.bar-track{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .ait-row{grid-template-columns:1.05fr 1fr 1fr!important;}
+  .ait-head{display:grid!important;}
+  .ait-row>span+span{border-left:1px solid #ddd!important;border-top:none!important;padding-left:14px!important;}
+  .ait-row>span::before{display:none!important;}
+  .prompt{background:#f5f3ec!important;}
+  /* 打印时还原筛选造成的淡化，纸上不会出现一片浅灰 */
+  #fit.only-ok .req.gap,
+  #fit.only-gap .req:not(.gap){opacity:1!important;}
+}
+</style>
+</head>
+
+<body>
+<!-- 阅读进度条 -->
+<div class="progress" id="progress"></div>
+
+<!-- ============================================================
+     顶部固定栏
+     ============================================================ -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="seal">陈</div>
+      <div class="brand-name">陈星怡</div>
+      <div class="brand-role">数据运营 / 商业分析</div>
+    </div>
+    <div class="topbar-right">
+      <nav class="nav">
+        <a href="#asean">东盟</a>
+        <a href="#fit">岗位</a>
+        <a href="#timeline">经历</a>
+        <a href="#projects">项目</a>
+        <a href="#ai">AI</a>
+        <a href="#rounds">迭代</a>
+        <a href="#statement">说明</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false"
+              aria-label="切换深色 / 浅色模式" title="切到深色模式">
+        <span class="tb-ico" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     首屏：姓名、一句话主张、四个关键数字
+     ============================================================ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span>2027 全国大学生 AI+简历挑战赛</span>
+      <i></i>
+      <span>广西外国语学院 · 国际经济与贸易 2601</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>把一句「卖不动」，<br>拆成<span class="hl">能被对质</span>的判断。<span class="hero-skip" id="heroSkip" aria-hidden="true">点击跳过</span></h1>
+        <p class="hero-lead">
+          大一。做事习惯是先问<b>这个说法能不能被验证</b>，再决定要不要相信它。
+          目前最能证明这一点的事，是第 17 届正大杯的一个市场调查项目：
+          我负责问卷设计与数据处理，<b>从题问到样本到口径，一条链路走到底</b>。
+        </p>
+      </div>
+
+      <!-- 右侧信息卡：求职意向、到岗、城市、联系方式 -->
+      <aside class="side on-dark">
+        <div class="side-row"><span class="side-k">求职意向</span><span class="side-v"><b>数据运营 / 供应链运营</b><br>备选：商业分析 · 进出口业务</span></div>
+        <div class="side-row"><span class="side-k">可到岗</span><span class="side-v">2027 年 7 月起<br>每周 4 天 · 可连续 3 个月</span></div>
+        <div class="side-row"><span class="side-k">意向城市</span><span class="side-v">南宁 / 广州 / 厦门</span></div>
+        <div class="side-row"><span class="side-k">语言</span><span class="side-v">英语 CET-4（六级待考）<br>泰语 字母与基础会话</span></div>
+        <div class="side-row">
+          <span class="side-k">联系</span>
+          <span class="side-v">
+            <!-- 邮箱：点一下复制到剪贴板（href 保留 mailto，脚本失效时仍能发信） -->
+            <a class="cp" href="mailto:1497185187@qq.com" data-copy="1497185187@qq.com"
+               data-label="1497185187@qq.com" title="点击复制邮箱">1497185187@qq.com</a><br>
+            <!-- 电话：点一下直接拨号（手机端唤起拨号盘） -->
+            <a class="cp" href="tel:+8617839736322" title="点击拨打电话">178 3973 6322</a>
+          </span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 四个数字：全部来自正大杯论文，可展开核对 -->
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-tag">SAMPLE</div>
+        <div class="stat-v">520<i class="tr" data-t="s520">◎</i></div>
+        <div class="stat-l">有效样本<br>560 份回收，剔除 40 份</div>
+      </div>
+      <div class="stat">
+        <div class="stat-tag">VALID RATE</div>
+        <div class="stat-v">92.86<small>%</small><i class="tr" data-t="s9286">◎</i></div>
+        <div class="stat-l">样本有效率<br>每条剔除理由可对质</div>
+      </div>
+      <div class="stat">
+        <div class="stat-tag">CONVERSION</div>
+        <div class="stat-v">38.46<small>%</small><i class="tr" data-t="s3846">◎</i></div>
+        <div class="stat-l">城市新客首购转化率<br>问题就卡在这里</div>
+      </div>
+      <div class="stat">
+        <div class="stat-tag">THRESHOLD</div>
+        <div class="stat-v"><em>3.68</em><small>分</small><i class="tr" data-t="s368">◎</i></div>
+        <div class="stat-l">文化信任门槛<br>低于此线首购概率陡降</div>
+      </div>
+    </div>
+
+    <!-- 对质模式的入口：写在这里，而不是让人自己去发现右下角的按钮 -->
+    <p class="hero-hint">
+      <b>这一页 12 个关键数字，都能对质。</b>
+      <span class="hh-t">点任意 <i>◎</i> → 看它是什么、来自哪里、口径谁定、最可能错在哪</span>
+      <button class="hint-btn" id="traceOn">◎ <span id="traceOnT">开启对质模式</span></button>
+    </p>
+  </div>
+</header>
+
+<!-- ============================================================
+     00 从广西走向东盟：定位带（不是经历）
+     放在岗位之前，因为「为什么投厦门、为什么投进出口」
+     得先有这个地理与问题的前提
+     ============================================================ -->
+<section id="asean" class="asean">
+  <div class="wrap">
+    <div class="ase-head reveal">
+      <span class="ase-eyebrow">位置 · POSITION</span>
+      <h2>从广西走向东盟</h2>
+      <span class="ase-en">GUANGXI → ASEAN · A POSITION, NOT A CLAIM</span>
+    </div>
+
+    <div class="ase-grid reveal">
+      <div class="ase-cell">
+        <span class="ase-k">为什么是这个方向</span>
+        <p>
+          南宁是陆海新通道的起点，往南一路是越南、泰国、马来；厦门港是中远海运东南亚航线上的枢纽，建发的进出口业务铺在华东华南。
+          我要投的三个岗，都长在这条线上——<b>不是因为我来自广西，是因为这条线缺会算账的人</b>。
+        </p>
+      </div>
+      <div class="ase-cell">
+        <span class="ase-k">同一道题</span>
+        <p>
+          瑶浴的城市新客隔着信息差决定买不买；东盟客群隔着国境、语言和信息差决定买不买。
+          两次卡点都在同一句话上：<b>拿什么证明这是真的</b>。
+          所以正大杯那套「信任怎么量、口径怎么写」的口径，搬得过去。
+        </p>
+      </div>
+      <div class="ase-cell">
+        <span class="ase-k">我还差什么</span>
+        <p>
+          跨境实操我没有：没做过单证、报关、海外仓，东盟市场只到课堂与新闻为止。
+          语言上有一半底子——英语 CET-4 已过（六级待考），<b>泰语学过：字母和基础会话</b>，但没考过等级，也谈不上用泰语谈业务。
+          <b>打算按顺序补：泰语往上练（自我介绍、问价、单证术语）、单证与报关基础、把问卷改成跨境版做一次小样本测试。</b>
+        </p>
+      </div>
+    </div>
+
+    <div class="thai reveal">
+      <div class="thai-hd">
+        <span class="thai-k">语言 · 具体到能念哪三句</span>
+        <span class="thai-s">SAY IT, THEN STOP</span>
+      </div>
+      <div class="thai-list">
+        <div class="thai-row">
+          <span class="thai-t">สวัสดีค่ะ</span>
+          <span class="thai-r">sà-wàt-dii khâ</span>
+          <span class="thai-c">你好</span>
+        </div>
+        <div class="thai-row">
+          <span class="thai-t">ยินดีที่ได้รู้จักค่ะ</span>
+          <span class="thai-r">yin-dii thîi dâi rúu-jàk khâ</span>
+          <span class="thai-c">很高兴认识你</span>
+        </div>
+        <div class="thai-row">
+          <span class="thai-t">ราคาเท่าไหร่คะ</span>
+          <span class="thai-r">raa-khaa thâo-rài khá</span>
+          <span class="thai-c">这个多少钱</span>
+        </div>
+      </div>
+      <p class="thai-note">
+        <b>就这三句，加一句问价，够开口，不够谈单。</b>
+        发票、提单、原产地证上的术语我现在读不懂——所以这一块不放「泰语流利」，
+        只放三行真能念出来的字，让评委自己判断这一档在哪。
+      </p>
+    </div>
+
+    <p class="ase-note reveal">
+      <b>这一节写位置、打算和已有的语言底子，不写跨境经历。</b>真正的跨境项目我还没有，写上去就是编——那会让后面 12 个能对质的数字一起失效。
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     01 岗位对位：三条要求 ← 一条证据
+     ============================================================ -->
+<section id="fit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">01</span>
+      <div class="sec-t">
+        <h2>三个真实岗位，九条 JD 原文：五条够得着，四条还差</h2>
+        <span class="sec-en">JOB FIT · JD QUOTED, GAPS NAMED</span>
+      </div>
+    </div>
+
+    <p class="lede reveal">
+      招聘要求最常写「具备良好的数据分析能力」，这句话谁都能对上，也就谁都对不上。
+      所以这三张卡不再写我自己归纳的「岗位类别」，<b>直接抄招聘公告的原话</b>：
+      先引一句 JD，再写我够不够、凭什么。九条里五条够得着，四条还差——差的写在明面上。
+    </p>
+
+    <!-- 筛选条：只淡化不隐藏，鼠标一停就能看清缺口在哪几条 -->
+    <div class="fit-filter" id="fitFilter">
+      <span>FILTER</span>
+      <button class="ff on" data-f="all" aria-pressed="true">全部 9 条</button>
+      <button class="ff" data-f="ok" aria-pressed="false">只看够得着 5</button>
+      <button class="ff" data-f="gap" aria-pressed="false">只看还差 4</button>
+    </div>
+
+    <div class="fit">
+      <!-- 岗位卡 1：中远海运集运 · 航线数智化分析岗 -->
+      <div class="fit-card reveal">
+        <div class="fit-role">航线数智化分析岗</div>
+        <div class="fit-tag">中远海运集运（厦门）· 主投</div>
+        <div class="jd-src">原文出处：《厦门中远海运集装箱运输有限公司 2026 年招聘公告》</div>
+
+        <div class="req">
+          <p>「具备良好的数据分析能力」</p>
+          <span class="ans"><em class="fit-mk ok">够得着</em>520 份样本从剔除到建模全流程走完：α=0.769<i class="tr" data-t="s769">◎</i> / R²=0.617<i class="tr" data-t="s617">◎</i> / AUC=0.751，每个数都能解释来路</span>
+        </div>
+        <div class="req gap">
+          <p>「熟练掌握 Python、SQL、SPSS 等数据分析工具者优先」</p>
+          <span class="ans"><em class="fit-mk gap">还差</em>Python 能跑脚本，SQL 只到会看会改、没建过表，SPSS 没用过——「熟练掌握」四个字我现在担不起</span>
+        </div>
+        <div class="req">
+          <p>「优秀的创新意识、逻辑思维能力、沟通表达能力和团队协作精神」</p>
+          <span class="ans"><em class="fit-mk ok">够得着</em>把「卖不动」拆成六外生 × 五内生 × 四反应；团队项目里负责数据口径，和三名队友对过口径</span>
+        </div>
+        <div class="jd-x">
+          <b>另有一条看见了没勾：</b>该岗优先专业是物流管理、供应链管理、计算机、商业数据分析、统计学——国贸不在名单内，只能按「相关专业」争取。
+        </div>
+      </div>
+
+      <!-- 岗位卡 2：中远海运集运 · 供应链管理岗 -->
+      <div class="fit-card reveal">
+        <div class="fit-role">供应链管理岗</div>
+        <div class="fit-tag">中远海运集运（厦门）· 主投</div>
+        <div class="jd-src">原文出处：同上公告 · 供应链管理岗（1 人，厦门）</div>
+
+        <div class="req">
+          <p>「良好的数据分析和项目方案撰写技能」</p>
+          <span class="ans"><em class="fit-mk ok">够得着</em>50 页报告、9 张影像、25 条参考文献；结论落成三个卡点、五条动作，每条挂一个数字</span>
+        </div>
+        <div class="req">
+          <p>「具有一定英语读写能力，熟悉 office 等办公软件应用」</p>
+          <span class="ans"><em class="fit-mk ok">够得着</em>CET-4 已过，能读英文量表与摘要；Excel 结构化表、Python 画图，都是自己搭的</span>
+        </div>
+        <div class="req gap">
+          <p>「供应链管理、交通运输管理、物流管理、市场营销或相关专业背景优先」</p>
+          <span class="ans"><em class="fit-mk gap">还差</em>国贸不在优先名单里，只能算沾边。这条我改不了，也不装成「高度匹配」</span>
+        </div>
+        <div class="jd-x">
+          <b>另有一条要当面谈：</b>「能接受福建省内工作及国内各地出差，能接受常态化不定期加班」——能不能接受，我不在这里替你答。
+        </div>
+      </div>
+
+      <!-- 岗位卡 3：建发股份 · 进出口业务岗 -->
+      <div class="fit-card reveal">
+        <div class="fit-role">进出口业务岗</div>
+        <div class="fit-tag">建发股份（华东 / 华南）· 冲一冲</div>
+        <div class="jd-src">原文出处：《“世界 500 强上市国企”建发股份 2026 届秋季校园招聘简章》</div>
+
+        <div class="req gap">
+          <p>「为客户提供物流、信息、金融、商务等为一体的专业的供应链解决方案」</p>
+          <span class="ans"><em class="fit-mk gap">还差</em>我只在消费端做过一次首购转化调研，没碰过供应链方案——所以这条岗放在「冲一冲」，不放在主投</span>
+        </div>
+        <div class="req">
+          <p>「运用各种国际通用沟通渠道，了解市场信息，积极与上下游客户建立联系、维护合作关系」</p>
+          <span class="ans"><em class="fit-mk ok">够得着</em>把「客户到底怎么想」拆成 39 个量表题、13 个构念，再按渠道分组算到 24.82pp<i class="tr" data-t="s2482">◎</i></span>
+        </div>
+        <div class="req gap">
+          <p>「具备较强外语能力及跨文化适应力，擅长／精通以下任意一门语言者优先」</p>
+          <span class="ans"><em class="fit-mk gap">还差</em>泰语学过（字母 + 基础会话），但没等级证明，够不上「擅长／精通」；英语 CET-4 已过、六级待考。这条我够到一半——认得字母、能念基础句，还谈不了单证与客户</span>
+        </div>
+        <div class="jd-x">
+          <b>另有一条我认：</b>「能接受偶尔出差」——可以；但业务岗的核心是拿客户，这一条我现在没有证据。
+        </div>
+      </div>
+    </div>
+
+    <!-- 能力 ← 证据：点一条能力，下面换成它对应的那段经历。
+         这一块专门用来替掉「Excel 熟练 / Python 熟练」这种只有形容词的写法 -->
+    <div class="sk reveal">
+      <div class="sk-hd">
+        <span class="sk-en">SKILL → EVIDENCE</span>
+        <p>上面三张卡反复要的就是这六样。点一条，下面换成它对应的那段真事——<b>做过什么、落到什么数、哪一步不会</b>，不写「熟练」。</p>
+      </div>
+
+      <div class="sk-tabs" role="tablist" aria-label="六项能力的证据">
+        <button class="sk-tab on" role="tab" id="skt1" aria-selected="true" aria-controls="skp1">Excel<em>清洗 · 透视</em></button>
+        <button class="sk-tab" role="tab" id="skt2" aria-selected="false" aria-controls="skp2">Python<em>脚本 · 复算</em></button>
+        <button class="sk-tab" role="tab" id="skt3" aria-selected="false" aria-controls="skp3">问卷设计<em>39 题 · 13 构念</em></button>
+        <button class="sk-tab" role="tab" id="skt4" aria-selected="false" aria-controls="skp4">数据建模<em>OLS · Logit</em></button>
+        <button class="sk-tab" role="tab" id="skt5" aria-selected="false" aria-controls="skp5">报告与汇报<em>50 页 · 9 张图</em></button>
+        <button class="sk-tab" role="tab" id="skt6" aria-selected="false" aria-controls="skp6">AI 协同<em>审稿 · 驳回</em></button>
+      </div>
+
+      <div class="sk-body">
+        <div class="sk-pane on" id="skp1" role="tabpanel" aria-labelledby="skt1">
+          <div class="sk-cap"><b>Excel · 清洗与透视</b><span>560 份回收逐条过，四渠道切开，价格做成梯度</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>39 题、13 个构念的编码表我自己建；三道清洗规则<b>先写进文档再执行</b>，560 份回收按规则逐条判；清洗完做渠道透视与交叉表。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>有效 520 份（<b>92.86%</b>）；四渠道首购率 门店 53.69% / 电商 34.69% / 市集 34.15% / 直播 28.87%；价格从 39 元逐档测到 259 元，最后定在 <b>99 元（接受率 65.8%）</b>。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>会透视表、会写公式、会做图，<b>不碰宏和 Power Query</b>；数据量一大、要跑模型时，交给 Python。</dd></div>
+        </div>
+
+        <div class="sk-pane" id="skp2" role="tabpanel" aria-labelledby="skt2">
+          <div class="sk-cap"><b>Python · 脚本与复算</b><span>用来复算结论，不是用来贴图</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>写脚本跑 KMeans 聚类、复算 Logit 的 AUC、一次生成报告里的 9 张图；随机种子固定在 <b>20261107</b>，换谁重跑都得到同一组数。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>AUC 脚本算 <b>0.751</b>，和手工算的差 0.000；聚类 k=2、轮廓系数 0.153，两组信任水平 55.7% vs 26.6%（差 29.1pp）。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>会调库、会改参数、会读输出，<b>不写算法</b>，也讲不清梯度提升的推导；SQL 只到看得懂别人的查询，没建过表。</dd></div>
+        </div>
+
+        <div class="sk-pane" id="skp3" role="tabpanel" aria-labelledby="skt3">
+          <div class="sk-cap"><b>问卷设计</b><span>每一题都对着一个假设，不是凑题量</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>39 题拆到 13 个构念，设 6 道必答题（Q2/Q3/Q4/Q9/Q11/Q12），先发 20 份做预试、再全量投放；回收后按构念而不是按题目顺序整理。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>α=<b>0.769</b>（分构念 0.807–0.881）、KMO=0.826、Bartlett χ²=10406.73（df=741）；抽样不是概率抽样，代表性那三个字我不敢写。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>没做过配额抽样、没设计过线上投放的激励方案；<b>问卷能不能代表一座城市，我判不了</b>——这也是后来去做访谈的原因。</dd></div>
+        </div>
+
+        <div class="sk-pane" id="skp4" role="tabpanel" aria-labelledby="skt4">
+          <div class="sk-cap"><b>数据建模</b><span>能解释到什么程度，说到什么程度</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>首购意愿 OLS、文化信任方程、Logit 分类、PDP 找门槛、GBM 做稳健性；每个模型的变量怎么进怎么出，都写在报告的附录里。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>R²=<b>0.617</b>，文化信任 β=<b>0.513</b> 高过功能 0.259；Logit McFadden 0.148、文化信任 OR=1.968；门店看着最高 53.69%，<b>控制「是否曾到店」后净效应 −1.87pp、p=0.473 不显著</b>。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>只做解释，<b>不做因果识别</b>；没跑过面板和工具变量，遇到内生性只会先承认，再想办法。</dd></div>
+        </div>
+
+        <div class="sk-pane" id="skp5" role="tabpanel" aria-labelledby="skt5">
+          <div class="sk-cap"><b>报告与汇报</b><span>结论在前，证据在后，口径在附录</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>50 页报告从目录、图表编号到口径附录自己写完；9 张影像、25 条参考文献逐条对得上正文；汇报 PPT 也是我做的。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>正文 <b>12 个关键数字</b>每个都能追回原始表；第 17 届正大杯参赛作品，团队署名。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>长篇只写过这一份，<b>行业研究报告没写过</b>；排版靠模板，不靠设计感。</dd></div>
+        </div>
+
+        <div class="sk-pane" id="skp6" role="tabpanel" aria-labelledby="skt6">
+          <div class="sk-cap"><b>AI 协同</b><span>当审稿人用，不当笔杆子用</span></div>
+          <div class="sk-row"><dt>做过什么</dt><dd>把 AI 放在「审口径」这一步：它会替我组织问题、挑逻辑漏洞，但结论要回原表核；四轮里驳回了 4 条，每条都记了原话、为什么驳回、改成什么（见 04 节）。</dd></div>
+          <div class="sk-row"><dt>落到数字</dt><dd>结构梳理与文字初稿由 AI 参与；<b>12 个数字、4 组回归结果</b>是我核对原始表后才定稿的。</dd></div>
+          <div class="sk-row"><dt>哪一步不会</dt><dd>AI 给的方向我采纳过，<b>给的结论没采纳过</b>——它不知道我的样本怎么来的，也不知道那 40 份为什么被删。</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 说明这些原文从哪来，以及最硬的那道门槛 -->
+    <p class="fit-note">
+      以上引号内均为招聘公告原文节选（2026 届校招），完整版本以公告为准；我只把句子摘短，没有改字。
+      另外，建发「国际外派管培生」把语言门槛写死了：「英语六级（CET6）500 分及以上；或英语雅思 6.0 分及以上；或英语新托福 70 分及以上；或托业 800 分及以上」——六级这一关绕不过去，所以它没有出现在上面三张卡里。
+      够得着靠证据，还差的那条不藏。
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 经历时间轴
+     ============================================================ -->
+<section id="timeline" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">02</span>
+      <div class="sec-t">
+        <h2>教育、竞赛、实践，按发生的时间排成一条线</h2>
+        <span class="sec-en">TIMELINE · EDU / CONTEST / PRACTICE / PLAN</span>
+      </div>
+    </div>
+
+    <p class="lede reveal" style="margin-bottom:34px;">
+      按时间排，不按重要性排——重要性上面已经排过了。滚到哪一条，它就从左侧滑进来；
+      <b>点卡片，看它下面那块细节</b>：我负责什么、交出去什么、卡在哪里。
+    </p>
+
+    <div class="timeline">
+      <!-- 节点 1｜竞赛 -->
+      <div class="tl-item reveal" role="button" tabindex="0" aria-expanded="false">
+        <span class="tl-dot on"></span>
+        <div class="tl-when">2026 · 春<span class="tl-kind" data-k="竞赛">竞赛</span></div>
+        <h3 class="tl-title">第 17 届正大杯：瑶奶奶瑶浴「首购转化」调研</h3>
+        <p class="tl-desc">
+          团队项目，我负责<b>问卷设计与全部数据处理</b>。560 份回收、520 份有效，
+          跑完信效度、回归、Logit、聚类与价格梯度，最后落成 50 页报告与 9 张影像。
+          这一步教会我的不是模型，是<b>口径要写在算之前</b>。
+        </p>
+        <div class="tl-meta">
+          <span class="chip">520 样本</span>
+          <span class="chip">α 0.769</span>
+          <span class="chip">AUC 0.751</span>
+          <span class="chip">最优价 99 元</span>
+        </div>
+        <dl class="tl-more">
+          <div class="tl-row"><dt>我在这段里</dt><dd>问卷设计（39 题 / 13 构念 / 注意力检测题）、560 份样本按三道规则清洗、OLS 与 Logit 建模、价格梯度与渠道分组。</dd></div>
+          <div class="tl-row"><dt>交出来的</dt><dd>50 页报告、9 张影像、25 条参考文献；团队署名，第 17 届正大杯参赛作品。</dd></div>
+          <div class="tl-row"><dt>卡在哪</dt><dd>门店渠道首购率最高（53.69%），可控制「是否曾到店」后净效应 <b>−1.87pp、p=0.473</b>——相关不等于因果，这条差点被我写成结论。</dd></div>
+        </dl>
+        <span class="tl-toggle"><em>▾</em><span class="tl-toggle-t">展开项目详情</span></span>
+      </div>
+
+      <!-- 节点 2｜教育 -->
+      <div class="tl-item reveal" role="button" tabindex="0" aria-expanded="false">
+        <span class="tl-dot on"></span>
+        <div class="tl-when">2026 · 秋<span class="tl-kind" data-k="教育">教育</span></div>
+        <h3 class="tl-title">广西外国语学院 · 国际经济与贸易 2601</h3>
+        <p class="tl-desc">
+          入学就把方向定了：数字经济管理学院，国贸 2601。选它不只是分数够得上，
+          是「<b>跟人打交道</b>」和「<b>看得懂数</b>」这两件事我都不排斥，而国贸正好两样都要。
+        </p>
+        <div class="tl-meta">
+          <span class="chip">大一在读</span>
+          <span class="chip">CET-4 已过</span>
+          <span class="chip">泰语 基础会话</span>
+        </div>
+        <dl class="tl-more">
+          <div class="tl-row"><dt>在读情况</dt><dd>2026 级 · 国际经济与贸易 2601 班，大一；数字经济管理学院。</dd></div>
+          <div class="tl-row"><dt>与岗位有关的课</dt><dd>统计学、宏微观经济学、国际贸易实务（在修）。<b>CET-4 已过、六级待考</b>——六级没过之前，「英语读写能力」那条不敢写满。</dd></div>
+          <div class="tl-row"><dt>语言这一项</dt><dd>泰语（第二外语）念过字母与基础会话，<b>没有等级证书</b>：够打招呼，不够谈单证。</dd></div>
+        </dl>
+        <span class="tl-toggle"><em>▾</em><span class="tl-toggle-t">展开项目详情</span></span>
+      </div>
+
+      <!-- 节点 3｜实践 -->
+      <div class="tl-item reveal" role="button" tabindex="0" aria-expanded="false">
+        <span class="tl-dot on"></span>
+        <div class="tl-when">2026 · 秋<span class="tl-kind" data-k="实践">实践</span></div>
+        <h3 class="tl-title">《政治经济学》课程：一次 45 分钟的教师深度访谈</h3>
+        <p class="tl-desc">
+          为了搞清楚「这门课对国贸学生的职业定位到底有什么用」，
+          我把问题做成提纲：<b>18 道主问题、5 个模块、6 道必问</b>，
+          借「三层因素—认知中介—定位结果」搭框架，前后改到第三版才敢用。
+          带走的是三样东西：怎么问、怎么记、怎么不替受访者回答。
+        </p>
+        <div class="tl-meta">
+          <span class="chip">18 题提纲</span>
+          <span class="chip">45 分钟</span>
+          <span class="chip">匿名化处理</span>
+        </div>
+        <dl class="tl-more">
+          <div class="tl-row"><dt>我在这段里</dt><dd>提纲改到第三版、45 分钟访谈执行、逐字稿整理与编码；受访者按「教师 A」匿名。</dd></div>
+          <div class="tl-row"><dt>交出来的</dt><dd>18 道主问题 / 5 个模块 / 6 道必问的访谈提纲，配「三层因素—认知中介—定位结果」框架；时间按伦理 2′、必问 33′、收束 3′、机动 7′ 分配。</dd></div>
+          <div class="tl-row"><dt>记下什么</dt><dd>模型可以提问，<b>不能替受访者回答</b>。对方一被追问就退回「经验之谈」——那段听起来最不结构化的话，反而是最真的部分。</dd></div>
+        </dl>
+        <span class="tl-toggle"><em>▾</em><span class="tl-toggle-t">展开项目详情</span></span>
+      </div>
+
+      <!-- 节点 4｜竞赛（本页） -->
+      <div class="tl-item reveal" role="button" tabindex="0" aria-expanded="false">
+        <span class="tl-dot on"></span>
+        <div class="tl-when">2026 · 冬<span class="tl-kind" data-k="竞赛">竞赛</span></div>
+        <h3 class="tl-title">2027 全国大学生 AI+简历挑战赛：本页</h3>
+        <p class="tl-desc">
+          把上面几件事压成一页可读的东西。难点不在写，在<b>删</b>：
+          删掉三维度自评、删掉形容词、删掉与岗位无关的课程，
+          留下的每一条都要能被点开、被追问、被核对。
+        </p>
+        <div class="tl-meta">
+          <span class="chip">单文件网页</span>
+          <span class="chip">3 轮改写</span>
+          <span class="chip">12 个数字可对质</span>
+        </div>
+        <dl class="tl-more">
+          <div class="tl-row"><dt>我提交的</dt><dd>单文件网页简历（本页）+ 源文件 + 200 字创意说明；AI 用在哪一步、被驳回哪几条，全写在说明里。</dd></div>
+          <div class="tl-row"><dt>过程</dt><dd>三轮改写：从「技能罗列 + 自我评价」改成「<b>要求 ← 证据</b>」，再补上岗位原文、能力证据、对质模式。</dd></div>
+          <div class="tl-row"><dt>卡在哪</dt><dd>AI 给的第一版写满了「能力强、学习快、有责任心」，一条都没留；留下的都是能被一场面试问穿的东西。</dd></div>
+        </dl>
+        <span class="tl-toggle"><em>▾</em><span class="tl-toggle-t">展开项目详情</span></span>
+      </div>
+
+      <!-- 节点 5｜计划：还没发生，用虚线区分，不冒充经历 -->
+      <div class="tl-item reveal" role="button" tabindex="0" aria-expanded="false">
+        <span class="tl-dot next"></span>
+        <div class="tl-when">2027 · 夏 · 计划<span class="tl-kind" data-k="计划">计划</span></div>
+        <h3 class="tl-title">第一份实习：把「会分析」换成「被用过」</h3>
+        <p class="tl-desc">
+          7 月起可到岗，每周 4 天、连续 3 个月。想去的地方是数据运营或贸易运营岗——
+          前者练口径，后者练场景，两样都要。
+        </p>
+        <div class="tl-meta">
+          <span class="chip">2027 · 7 月可到岗</span>
+          <span class="chip">每周 4 天</span>
+        </div>
+        <dl class="tl-more">
+          <div class="tl-row"><dt>目标</dt><dd>2027 年 7 月起，每周 4 天、连续 3 个月；数据运营 / 供应链运营方向，南宁、广州、厦门。</dd></div>
+          <div class="tl-row"><dt>正在补</dt><dd>泰语往上练（自我介绍 / 问价 / 单证术语）→ 单证与报关基础 → 跨境问卷小样本测试。</dd></div>
+          <div class="tl-row"><dt>不写的</dt><dd>跨境项目还没有，这一条不写成经历——写了，前面 12 个能对质的数字就一起失效。</dd></div>
+        </dl>
+        <span class="tl-toggle"><em>▾</em><span class="tl-toggle-t">展开计划详情</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 项目卡片
+     ============================================================ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">03</span>
+      <div class="sec-t">
+        <h2>两个项目，两种方法</h2>
+        <span class="sec-en">PROJECTS · QUANT &amp; QUAL</span>
+      </div>
+    </div>
+
+    <div class="projects">
+
+      <!-- 项目卡 1：定量 -->
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-kind">定量 · 市场调查</span>
+          <span class="proj-date">第 17 届正大杯 · 2026 春</span>
+        </div>
+        <h3>非遗康养的「首购转化」卡点在哪？</h3>
+        <!-- 五段式：这是全页最能体现能力的一个项目，按「背景/任务/工具/结果/收获」拆开写 -->
+        <dl class="five">
+          <div class="five-row">
+            <dt>背景<br>为什么做</dt>
+            <dd>团队想证明「非遗故事讲得越动人，越容易买」。这个说法听着对，但<b>没法被证伪</b>，我不认。于是把「信任」拆成 13 个构念、39 个七点量表题，让它可测、也可以被推翻。</dd>
+          </div>
+          <div class="five-row">
+            <dt>我的任务<br>具体负责</dt>
+            <dd>问卷设计（39 题 / 13 构念 / 注意力检测题）、样本清洗（三条剔除规则，<b>先写完再执行</b>）、OLS 与 Logit 建模、价格梯度、渠道分组、50 页报告撰写与汇报。</dd>
+          </div>
+          <div class="five-row">
+            <dt>使用工具</dt>
+            <dd>Excel（清洗与透视）、问卷平台后台（560 份回收与去重）、Python（聚类与图表脚本、AUC 复算）、AI（口径审稿，用法见 04 节）、PPT（汇报）。<b>SQL 与 SPSS 没学过</b>——这条写在 01 节的缺口里，不写成「熟练掌握」。</dd>
+          </div>
+          <div class="five-row">
+            <dt>完成结果</dt>
+            <dd>560 → <b>520 份有效</b>（92.86%）；R²=0.617、β=0.513、AUC=0.751；渠道极差 24.82pp；收益最优价 99 元（接受率 65.8%）；产出 50 页报告、9 张图、25 条参考文献，作为第 17 届正大杯参赛作品。</dd>
+          </div>
+          <div class="five-row">
+            <dt>我的收获<br>发现的问题</dt>
+            <dd>
+              ① <b>故事不是信任</b>：文化信任 β=0.513 高过功能 0.259，但真正的门槛在 3.68 分——低于它，讲再多传说也没用；<br>
+              ② <b>我差点把相关当因果</b>：门店首购 53.69% 看着最高，可「是否曾到店」的净效应是 −1.87pp、p=0.473 不显著，所以只能说「谁更容易买」，不能说「门店劝服了人」；<br>
+              ③ <b>「代表性」三个字我不敢写</b>：样本是非概率的，结论只在这群人里成立——这也是我后来做访谈、把数字背后的话问出来的原因。
+            </dd>
+          </div>
+        </dl>
+
+        <!-- 四个核心指标 -->
+        <div class="mini">
+          <div class="mini-cell">
+            <div class="mini-v">92.86<small>%</small><i class="tr" data-t="s9286">◎</i></div>
+            <div class="mini-k">样本有效率<br>560 → 520</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">0.617<i class="tr" data-t="s617">◎</i></div>
+            <div class="mini-k">首购意愿方程 R²<br>五因素解释力</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">24.82<small>pp</small><i class="tr" data-t="s2482">◎</i></div>
+            <div class="mini-k">渠道首购率极差<br>门店 53.7% / 直播 28.9%</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">99<small>元</small><i class="tr" data-t="s99">◎</i></div>
+            <div class="mini-k">收益最优价<br>接受率 65.8%</div>
+          </div>
+        </div>
+
+        <!-- 渠道首购率：四根柱子。数值与下面「口径」里的 24.82pp 同源 -->
+        <div class="chart">
+          <div class="chart-head">
+            <span class="chart-t">首次接触渠道 · 首购转化率</span>
+            <span class="chart-s">n=520 · 分组比较，非实验</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-k">门店体验</span>
+              <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
+              <span class="bar-v">53.69%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-k">电商平台</span>
+              <span class="bar-track"><span class="bar-fill mid" style="width:64.6%"></span></span>
+              <span class="bar-v">34.69%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-k">线下市集</span>
+              <span class="bar-track"><span class="bar-fill mid" style="width:63.6%"></span></span>
+              <span class="bar-v">34.15%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-k">直播带货</span>
+              <span class="bar-track"><span class="bar-fill low" style="width:53.8%"></span></span>
+              <span class="bar-v">28.87%</span>
+            </div>
+          </div>
+          <p class="chart-foot">
+            柱长按最高值 53.69% 归一，能横向读出的是<b>差距</b>，不是绝对高度：门店与直播差 24.82pp。
+            但这只是分组比较——门店客本身可能更想买；能看净效应的「是否曾到店」只有 <b>−1.87pp</b>，且不显著。
+            所以这四根柱子回答的是「谁更容易买」，不是「门店把人劝服了」。
+          </p>
+        </div>
+
+        <!-- 可展开的口径：这是全页最有分量的一块 -->
+        <details>
+          <summary><span class="ico">›</span>展开看口径：这些数字怎么来的，最可能错在哪</summary>
+          <div class="det-body">
+            <dl class="det-row"><dt>系数与比值比</dt><dd>OLS 里文化信任的标准化系数 β=0.513<i class="tr" data-t="s513">◎</i>，压过功能 0.259、情绪 0.203；换成 Logit，同一个变量 OR=1.968<i class="tr" data-t="s1968">◎</i>。<b>两套模型方向一致，这个结论才敢写</b>，不是挑一个好看的报。</dd></dl>
+            <dl class="det-row"><dt>剔除规则</dt><dd>漏答超 10%、注意力检测题答错、作答时长低于 180 秒——<b>三条规则先写完再执行</b>，不边删边看结果。</dd></dl>
+            <dl class="det-row"><dt>有效率口径</dt><dd>560 的口径是「提交完成」，不是「点开链接」；若把点开未提交也算回收，有效率会掉到 80% 出头。</dd></dl>
+            <dl class="det-row"><dt>3.68 门槛</dt><dd>从 PDP 曲线上低端 0.273 到高端 0.583 的跃升点读出来的，<b>读法是我定的</b>；换 Logit 曲线门槛会浮动约 ±0.2 分，所以对外只说「3.68 分附近」。</dd></dl>
+            <dl class="det-row"><dt>24.82pp</dt><dd>按「首次接触渠道」分组，<b>是分组比较不是实验</b>——门店客本身可能更想买，所以真正的净效应只看「是否曾到店」那一项：−1.87pp 且不显著。</dd></dl>
+            <dl class="det-row"><dt>最弱一环</dt><dd>聚类轮廓系数仅 0.153，分群不稳定，换随机种子人群构成会变，所以只用它决定<b>先打谁</b>，不用它断言一定能成。</dd></dl>
+          </div>
+        </details>
+      </article>
+
+      <!-- 项目卡 2：定性 -->
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-kind">定性 · 深度访谈</span>
+          <span class="proj-date">政治经济学课程 · 2026 秋</span>
+        </div>
+        <h3>把「老师讲得好」这种评价，做成一小时问得完的提纲</h3>
+        <p class="proj-desc">
+          课程作业之外，我真正想知道的是：这门课对国贸学生的职业定位，能起多大作用。
+          于是借 SCCT 的「自我效能—结果预期—兴趣与目标」改造出一个
+          <b>三层因素—认知中介—定位结果</b> 的框架，再把框架落成 18 道题。
+          改到第三版才敢用：压缩题量、标注必问与弹性、把复合提问拆成 a/b/c。
+        </p>
+
+        <div class="mini">
+          <div class="mini-cell">
+            <div class="mini-v">18<small>题</small><i class="tr" data-t="s18">◎</i></div>
+            <div class="mini-k">主问题<br>拆分后共 24 问</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">5</div>
+            <div class="mini-k">模块<br>从破冰到收束</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">45<small>min</small><i class="tr" data-t="s45">◎</i></div>
+            <div class="mini-k">核心时长<br>另留 10—15 分钟弹性</div>
+          </div>
+          <div class="mini-cell">
+            <div class="mini-v">3<small>版</small></div>
+            <div class="mini-k">修订次数<br>每版都留了改因</div>
+          </div>
+        </div>
+
+        <details>
+          <summary><span class="ico">›</span>展开看方法：框架、时间分配与伦理</summary>
+          <div class="det-body">
+            <dl class="det-row"><dt>框架</dt><dd>X 个体 / X 课程（核心自变量）/ X 环境 → M 胜任感、结果预期、兴趣认同、反思意识 → Y 职业地图、自我画像、可辩护性；另设 C1—C4 调节与边界。</dd></dl>
+            <dl class="det-row"><dt>时间分配</dt><dd>伦理告知 2′ / 6 道必问 33′ / 收束 3′ / 机动 7′。必问题错开排列，避免连续追问让人设防。</dd></dl>
+            <dl class="det-row"><dt>伦理</dt><dd>知情同意、录音单独授权、录音与转录仅内部使用、一律匿名化为「受访教师 A」、不歪曲原话。</dd></dl>
+            <dl class="det-row"><dt>立场</dt><dd>原话：「<b>用模型提问，不让模型替受访者回答</b>」。若教师经验与框架不符，以原话为准并修订框架。</dd></dl>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 AI 使用说明
+     ============================================================ -->
+<section id="ai" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">04</span>
+      <div class="sec-t">
+        <h2>AI 做了什么，我接手了什么</h2>
+        <span class="sec-en">AI DISCLOSURE · TOOLS, GATES, TRACES</span>
+      </div>
+    </div>
+
+    <p class="lede reveal">
+      赛事要求如实标注 AI 使用情况，未标注按违规处理。下面这份不写「辅助写作」这种笼统话：
+      <b>每个环节都写清用了什么、做了什么、我怎么核验、留在哪</b>。
+    </p>
+
+    <!-- 表格版：桌面端显示 -->
+    <table class="ai-table">
+      <thead>
+        <tr><th>环节</th><th style="width:34%">用它做了什么</th><th style="width:38%">我怎么核验</th><th>留痕</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>对话模型<br>结构与文案</td>
+          <td>章节骨架、初稿措辞、提示词迭代；把模型结果讲成非专业读者能读懂的顺序。</td>
+          <td>每条事实回原始论文与结果文件比对；<b>23 处措辞按我的判断重写</b>；全页朗读一遍去掉 AI 腔。</td>
+          <td>迭代记录</td>
+        </tr>
+        <tr>
+          <td>代码助手<br>页面实现</td>
+          <td>HTML／CSS／JS 骨架、图表结构、响应式断点。</td>
+          <td>本地渲染逐屏截图校验：<b>0 控制台报错、0 裂图</b>；版式三次推翻后由我定稿。</td>
+          <td>本页源码</td>
+        </tr>
+        <tr>
+          <td>图像生成</td>
+          <td><b>未使用。</b></td>
+          <td>网格纹理、印章、渠道柱状图、价格接受率曲线，全部手写 CSS／SVG，无一张 AI 生成图。</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>AI 数据分析</td>
+          <td><b>未用于生成任何数值。</b></td>
+          <td>520 份样本的模型由团队在本地 Python 运行，随机种子固定，样本表与结果文件可重跑复现。</td>
+          <td>results.json</td>
+        </tr>
+        <tr>
+          <td>视频 · 数字人<br>智能体</td>
+          <td><b>未使用。</b></td>
+          <td>本作品是单文件网页，无视频、无数字人、无对话智能体，零外部接口依赖。</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 手机端：同样的内容改成堆叠卡片，避免表格挤成一团 -->
+    <div class="ai-mob">
+      <div class="det-body">
+        <dl class="det-row"><dt>对话模型</dt><dd>骨架与初稿措辞；每条事实回原始文件比对，<b>23 处措辞重写</b>。</dd></dl>
+        <dl class="det-row"><dt>代码助手</dt><dd>页面与图表骨架；逐屏截图校验，0 报错 0 裂图，版式由我定稿。</dd></dl>
+        <dl class="det-row"><dt>图像生成</dt><dd><b>未使用</b>——纹理、印章、图表全部手写 CSS／SVG。</dd></dl>
+        <dl class="det-row"><dt>AI 数据分析</dt><dd><b>未生成任何数值</b>——模型本地跑，随机种子固定可复现。</dd></dl>
+        <dl class="det-row"><dt>视频／数字人／智能体</dt><dd><b>未使用</b>——单文件网页，零外部接口。</dd></dl>
+      </div>
+    </div>
+
+    <!-- AI 三栏对照：把「驳回—改写」的实物摆出来，比写结论有用 -->
+    <div class="sub-head reveal">
+      <span class="sub-k">AI 说过什么 · 我为什么驳回 · 最后改成什么</span>
+      <h3>四条被驳回的 AI 输出，每条都留了理由</h3>
+    </div>
+
+    <div class="ait reveal">
+      <div class="ait-row ait-head">
+        <span>AI 原话</span><span>我为什么驳回</span><span>改成了什么</span>
+      </div>
+
+      <div class="ait-row">
+        <span class="ait-q" data-k="AI 原话">“样本量达 520 份，具有较强的代表性与说服力。”</span>
+        <span class="ait-r" data-k="为什么驳回">「代表性」需要抽样框支撑。我们是扫码加门店的<b>非概率样本</b>，写代表性等于给对方递刀子——被追问一句「你怎么抽的」就站不住。</span>
+        <span class="ait-a" data-k="改成了什么">520 份<b>城市新客</b>样本，结论只在这类人群内成立，不外推。</span>
+      </div>
+
+      <div class="ait-row">
+        <span class="ait-q" data-k="AI 原话">“建议引入结构方程模型（SEM），提升方法学层次。”</span>
+        <span class="ait-r" data-k="为什么驳回">换模型解决不了根本问题：样本非概率、构念靠自陈。SEM 只会让报告更难读，还多一个说不清的假设。</span>
+        <span class="ait-a" data-k="改成了什么">用 OLS + Logit，把系数讲清楚，同时把 R²=0.617、共线性、样本边界写在旁边。</span>
+      </div>
+
+      <div class="ait-row">
+        <span class="ait-q" data-k="AI 原话">“19 岁已深耕非遗康养行业多年。”</span>
+        <span class="ait-r" data-k="为什么驳回">事实错误，也是最危险的一种夸奖。评委一问时间线就穿，一处造假会毁掉整页的可信度。</span>
+        <span class="ait-a" data-k="改成了什么">删掉。只写做过的：520 份问卷、18 题访谈提纲、一份 50 页报告。</span>
+      </div>
+
+      <div class="ait-row">
+        <span class="ait-q" data-k="AI 原话">“具备较强的数据分析能力与沟通能力，学习能力强。”</span>
+        <span class="ait-r" data-k="为什么驳回">没有证据的形容词，谁都能写，HR 三秒跳过。写完这句，等于把那三行字也一起变废。</span>
+        <span class="ait-a" data-k="改成了什么">换成可点开的证据：560 剔到 520 的三条规则、β=0.513、45 分钟访谈。见第 01 节。</span>
+      </div>
+    </div>
+
+    <!-- 提示词原文：证明「会交代任务」，不是「会按按钮」 -->
+    <div class="prompt reveal">
+      <span class="prompt-k">提示词原文 · 节选（工作流第 2 步：让模型只做审稿，不许补数据）</span>
+      <pre>你是资深数据分析师，审我的正大杯结果表。只依据我给的数据，不许补充任何我没有提供的数值。
+请依次做三件事：
+1. 指出表里最容易被误读的三个数字，并说明具体怎么被误读；
+2. 每个数字写一句「如果评委追问，他会怎么问」的反问句；
+3. 用表格输出：数字 / 误读方式 / 反问句。
+不要评价我的写作水平，不要给鼓励性总结。</pre>
+    </div>
+
+    <!-- 三件没有交给 AI 的事 -->
+    <div class="fit" style="margin-top:44px;">
+      <div class="fit-card">
+        <div class="fit-tag">01 / 数字从哪来</div>
+        <div class="req" style="border-top:none;padding-top:8px;">
+          <span class="ans">560 份回收怎么剔到 520，剔掉的 40 份是什么理由，哪几个题项注意力检测没过——规则是我定的。</span>
+        </div>
+      </div>
+      <div class="fit-card">
+        <div class="fit-tag">02 / 口径谁定</div>
+        <div class="req" style="border-top:none;padding-top:8px;">
+          <span class="ans">3.68 分这道门槛，是我从 PDP 曲线上读出来的，不是模型直接给的。</span>
+        </div>
+      </div>
+      <div class="fit-card">
+        <div class="fit-tag">03 / 结论说什么</div>
+        <div class="req" style="border-top:none;padding-top:8px;">
+          <span class="ans">三个卡点、五条动作、不投数据分析师这个判断，是我和团队对着结果表一条条吵出来的。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 三轮修改方案
+     ============================================================ -->
+<section id="rounds">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">05</span>
+      <div class="sec-t">
+        <h2>三轮修改：每一轮删了什么，换来什么</h2>
+        <span class="sec-en">THREE ROUNDS · WHAT CHANGED AND WHY</span>
+      </div>
+    </div>
+
+    <p class="lede reveal">
+      三版并不是越改越长。真正有效的两处动作，都是<b>删</b>。下面按「改了什么 / 为什么改 / 改完什么效果」写。
+    </p>
+
+    <div class="rounds">
+      <div class="round reveal">
+        <div class="round-n">第一轮<i>V1 → V2</i></div>
+        <div>
+          <span class="round-k">改了什么</span>
+          <p class="round-p">从「技能罗列 + 自我评价」改成「<b>要求 ← 证据</b>」的对照结构。删掉「学习能力强、抗压能力强、有责任心」这类谁都能写的三句话，删掉与岗位无关的课程清单。</p>
+        </div>
+        <div>
+          <span class="round-k">为什么 / 效果</span>
+          <p class="round-p">HR 看简历是<b>找证据</b>，不是读评价。改完后每条要求后面都有具体数字或产出，页面开始能「被追问」。</p>
+        </div>
+      </div>
+
+      <div class="round reveal">
+        <div class="round-n">第二轮<i>V2 → V3</i></div>
+        <div>
+          <span class="round-k">改了什么</span>
+          <p class="round-p">把核心数字挂上口径：520、92.86%、38.46%、3.68 分、24.82pp、99 元，每个都补一段「怎么算的、可能错在哪」。同时把 AI 使用说明从一句话扩成逐项交代。</p>
+        </div>
+        <div>
+          <span class="round-k">为什么 / 效果</span>
+          <p class="round-p">评分表里「AI 协同与迭代」要的是<b>核验与取舍</b>。补完口径后，页面从「我做过」升级成「我知道它哪里不牢」——这比多写两个项目更有说服力。</p>
+        </div>
+      </div>
+
+      <div class="round reveal">
+        <div class="round-n">第三轮<i>V3 → 终版</i></div>
+        <div>
+          <span class="round-k">改了什么</span>
+          <p class="round-p">做减法与提交互：合并重复表格、删掉第三张项目卡、把过长的段落压成「一句话 + 一个数字」；新增时间轴、卡片悬停、轻量滚动淡入，以及下载 PDF 与返回顶部。</p>
+        </div>
+        <div>
+          <span class="round-k">为什么 / 效果</span>
+          <p class="round-p">长不等于强。评委翻页有耐心上限，<b>每屏只留一个判断</b>更好读；交互只做「帮人读」的，不做「炫技」的——动画幅度小、可被系统设置关掉，不影响阅读。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 创意说明（可直接提交，180 字）
+     ============================================================ -->
+<section id="statement" style="background:var(--card);border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">06</span>
+      <div class="sec-t">
+        <h2>创意说明</h2>
+        <span class="sec-en">CREATIVE STATEMENT · 180 / 200 字</span>
+      </div>
+    </div>
+
+    <div class="statement reveal">
+      <p>目标：<b>数据运营／供应链分析岗</b>。主投中远海运集运厦门航线数智化分析岗，备选供应链管理、进出口岗。重写的是正大杯那段：原稿只写「参与调研」，现改成五段式——背景、任务、工具、结果、收获，补进560→520、R²=0.617、3.68分门槛这些数，并写明SQL、SPSS没学过。豆包帮在两处：章节骨架、措辞初稿，把模型输出讲成外行能读的顺序；页面代码骨架。数字、口径、结论没交给它，4处失真说法已驳回。</p>
+      <div class="statement-foot">
+        <span>正文 <em id="stCount">—</em> 字 · 上限 200 字</span>
+        <span>含 AI 使用标注 · 符合赛事作品规范</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     页尾
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-name">陈星怡</div>
+        <div class="ft-sub">广西外国语学院 · 数字经济管理学院<br>国际经济与贸易 2601 · 大一</div>
+      </div>
+      <div class="ft-c on-dark">
+        <!-- 页尾同样可点：邮箱复制、电话拨号、微信复制手机号 -->
+        <span><i>MAIL</i><a class="cp" href="mailto:1497185187@qq.com" data-copy="1497185187@qq.com"
+          data-label="1497185187@qq.com" title="点击复制邮箱">1497185187@qq.com</a></span>
+        <span><i>TEL</i><a class="cp" href="tel:+8617839736322" title="点击拨打电话">178 3973 6322</a></span>
+        <span><i>WECHAT</i><a class="cp" href="tel:+8617839736322" data-copy="17839736322"
+          data-label="微信号 17839736322" title="点击复制微信号">同手机号</a></span>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>数据运营 / 商业分析 · 2027 全国大学生 AI+简历挑战赛</span>
+      <span>ALL FIGURES TRACEABLE TO SOURCE FILES</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     悬浮按钮：下载 PDF + 返回顶部
+     ============================================================ -->
+<div class="fab">
+  <button class="fab-btn" id="traceBtn"><em class="tb-dot">◎</em> 对质模式 <em class="tb-n" id="trCount">12</em></button>
+  <button class="fab-btn primary" id="btnPdf">↓ 下载 PDF</button>
+  <button class="fab-btn" id="toTop">↑ 返回顶部</button>
+</div>
+
+<!-- 复制成功的提示条（点邮箱 / 微信号时出现，1.8 秒后自动收起） -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     对质模式：右侧抽屉 + 遮罩
+     点击数字旁的 ◎ 打开，显示这个数字的出处、口径与风险
+     ============================================================ -->
+<div id="traceMask"></div>
+<aside id="traceDrawer" aria-hidden="true">
+  <div class="td-head">
+    <span class="td-k">TRACE · 这个数字从哪来</span>
+    <div class="td-num" id="tdNum">—</div>
+    <div class="td-name" id="tdName"></div>
+    <div class="td-close" id="tdClose">✕</div>
+  </div>
+  <div class="td-body">
+    <div class="td-f"><span class="td-fk">它是什么</span><p class="td-fp" id="tdDef"></p></div>
+    <div class="td-f"><span class="td-fk">来自哪里</span><p class="td-fp" id="tdSrc"></p></div>
+    <div class="td-f"><span class="td-fk">口径怎么定</span><p class="td-fp" id="tdRule"></p></div>
+    <div class="td-f warn"><span class="td-fk">最可能错在哪</span><p class="td-fp" id="tdRip"></p></div>
+    <!-- 抽屉底部：可以按顺序翻完 12 个数字，不用来回关开 -->
+    <div class="td-nav">
+      <button class="td-nb" id="tdPrev" aria-label="上一条">‹ 上一条</button>
+      <span class="td-idx" id="tdIdx">1 / 12</span>
+      <button class="td-nb" id="tdNext" aria-label="下一条">下一条 ›</button>
+    </div>
+    <div class="td-foot">口径先定、后算数——这一页所有数字都按这个顺序。</div>
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   JS 说明：
+   1) 加 js 类 —— 只有存在 JS 时才启用「淡入」初始隐藏，
+      万一脚本报错，内容也不会变成一片空白
+   1.5) 首屏标题逐字出现 —— 26ms 一个字，点击 / 按键 / 滚动即补全
+   2) 阅读进度条 —— requestAnimationFrame 节流，滚动时更新宽度
+   3) 滚动淡入 —— IntersectionObserver，进入视口才显示
+   4) 返回顶部按钮 —— 滚过 600px 才出现
+   5) 下载 PDF —— 调用浏览器打印，配合 @media print 排版
+   6) 打印前自动展开所有折叠的「口径」
+   ============================================================ */
+// head 里已经打过一次，这里补一次兜底，别把类名叠成「js js」
+if (!/\bjs\b/.test(document.documentElement.className)) {
+  document.documentElement.className += ' js';
+}
+
+/* ============================================================
+   1.2) 深浅色切换
+        head 里已经按「上次选择 → 系统设置」定好了主题，这里只管切换与记住。
+        切换只改一个 data-theme 属性，颜色全由 CSS 变量接管，版式一点不动。
+   ============================================================ */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  if (!btn) return;
+  var ico = btn.querySelector('.tb-ico');
+
+  function paint() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (ico) ico.textContent = dark ? '◑' : '◐';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.title = dark ? '切到浅色模式' : '切到深色模式';
+  }
+
+  paint();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('cx_theme', next); } catch (e) {}
+    paint();
+  });
+})();
+
+/* ============================================================
+   1.3) 创意说明字数：现场数，不手写
+        赛事上限 200 字，改一个字这里就跟着变；超了变成红色提醒
+   ============================================================ */
+(function () {
+  var p = document.querySelector('#statement .statement p');
+  var out = document.getElementById('stCount');
+  if (!p || !out) return;
+  var n = p.textContent.replace(/\s/g, '').length;
+  out.textContent = n;
+  var en = document.querySelector('#statement .sec-en');
+  if (en) en.textContent = 'CREATIVE STATEMENT · ' + n + ' / 200 字';
+  if (n > 200) out.style.color = 'var(--red)';
+})();
+
+/* ============================================================
+   1.5) 首屏标题逐字出现
+        26ms 一个字，整句不到 0.6 秒；点一下鼠标、按一个键、或者一滚，
+        都算「跳过」，立刻补全。系统开了「减少动态效果」就直接给全句。
+   ============================================================ */
+(function () {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1) return;
+  // 系统开了「减少动态效果」，或者脚本后面出错：都要把整句直接放出来
+  function showAll() {
+    h1.style.visibility = 'visible';
+    document.documentElement.className = document.documentElement.className
+      .replace(/\btype\b/, '').replace(/\s+/g, ' ').trim();
+  }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showAll(); return; }
+
+  /* 把文字拆成一个个字的 span；<br> 与 .hl 保留原样，跳过提示不拆 */
+  function split(node) {
+    var frag = document.createDocumentFragment();
+    Array.prototype.forEach.call(node.childNodes, function (n) {
+      if (n.nodeType === 3) {
+        var s = '';
+        for (var i = 0; i < n.nodeValue.length; i++) {
+          var c = n.nodeValue.charAt(i);
+          if (c === ' ' || c === '\n' || c === '\t') { s += c; continue; }
+          if (s) { frag.appendChild(document.createTextNode(s)); s = ''; }
+          var ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.textContent = c;
+          frag.appendChild(ch);
+        }
+        if (s) frag.appendChild(document.createTextNode(s));
+      } else if (n.nodeType === 1) {
+        if (n.tagName === 'BR' || n.id === 'heroSkip') {
+          frag.appendChild(n.cloneNode(true));
+        } else {
+          var wrap = n.cloneNode(false);
+          wrap.appendChild(split(n));
+          frag.appendChild(wrap);
+        }
+      }
+    });
+    return frag;
+  }
+
+  try {
+    var src = document.createElement('div');
+    while (h1.firstChild) src.appendChild(h1.firstChild);
+    h1.classList.add('typing');
+    h1.appendChild(split(src));
+  } catch (e) {
+    h1.classList.remove('typing');
+    showAll();
+    return;
+  }
+  showAll();   // 拆好了就露出来：这时每个字还都是透明的，不会闪全句
+
+  var chs = h1.querySelectorAll('.ch');
+  var i = 0, timer = null, done = false;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    Array.prototype.forEach.call(chs, function (c) { c.classList.add('on'); });
+    h1.classList.remove('typing');           // 高亮块在这一刻落到「能被对质」上
+    // 提示是新克隆出来的那个节点，不能用拆分前的引用
+    var hint = document.getElementById('heroSkip');
+    if (hint) hint.classList.add('off');
+    document.removeEventListener('click', finish, true);
+    document.removeEventListener('keydown', finish, true);
+    window.removeEventListener('scroll', finish);
+  }
+
+  function step() {
+    if (done) return;
+    if (i < chs.length) {
+      chs[i].classList.add('on');
+      i += 1;
+      timer = setTimeout(step, 26);
+    } else {
+      finish();
+    }
+  }
+
+  setTimeout(step, 90);
+  // 只认「人真的动了手」：点击或按键。scroll 会在页面刚载入时自己触发一次，
+  // 一响就把整句补全，等于没做逐字
+  document.addEventListener('click', finish, true);
+  document.addEventListener('keydown', finish, true);
+})();
+
+(function () {
+
+  /* ---------- 2. 阅读进度条 ---------- */
+  var progress = document.getElementById('progress');
+  var ticking = false;                          // 节流开关，避免每帧都算
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;   // 可滚动总高度
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateProgress);    // 下一帧再算，省性能
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ---------- 3. 滚动淡入 ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');          // 进入视口：显示
+          io.unobserve(e.target);                // 只播一次，不来回闪
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    // 老浏览器不支持观察器：直接全部显示
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 4. 返回顶部按钮 ---------- */
+  var toTop = document.getElementById('toTop');
+  function toggleTop() {
+    if (window.pageYOffset > 600) {
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', toggleTop, { passive: true });
+  toggleTop();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 5. 下载 PDF ---------- */
+  // 原理：调用系统打印，弹出对话框里选「另存为 PDF」。
+  // 这样导出的 PDF 是矢量文字，比截图更清晰，也能被搜索。
+  document.getElementById('btnPdf').addEventListener('click', function () {
+    window.print();
+  });
+
+  /* ---------- 6. 打印前展开所有折叠区 ---------- */
+  // 折叠状态下打印会漏内容，所以打印前统一打开，打印后还原
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [];
+    document.querySelectorAll('details').forEach(function (d) {
+      if (!d.open) { d.open = true; opened.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+
+})();
+
+/* ============================================================
+   7) 对质模式
+   T 里存 12 个数字的「定义 / 出处 / 口径 / 风险」四段文字。
+   点数字旁的 ◎ → 打开右侧抽屉；点遮罩、按 Esc、点 ✕ → 关闭；
+   抽屉底部的「上一条 / 下一条」和 ← → 键可以按顺序翻完 12 个。
+   ============================================================ */
+(function () {
+  var T = {
+    s520: { num:'520', unit:'', name:'有效样本量 · 所有百分比的分母',
+      def:'剔除无效问卷后，真正进入分析的行数。',
+      src:'survey_sample.csv：原始 560 行 → 保留 520 行；剔除台账另存 fieldwork_log.csv。',
+      rule:'三条规则——漏答超过 10%、注意力检测题答错、作答时长低于 180 秒。规则先写完再执行。',
+      rip:'三条规则的先后顺序会改变剔除数量。顺序一旦按结果调，有效率就不再是事实，而是选择。' },
+
+    s9286: { num:'92.86', unit:'%', name:'样本有效率 = 520 ÷ 560',
+      def:'能用的样本，占回收样本的比例。',
+      src:'回收台账 fieldwork_log.csv，逐条记录发放渠道与回收时间。',
+      rule:'560 的口径是「提交完成」，不是「点开链接」；线上扫码加线下门店、市集双通道。',
+      rip:'若把「点开未提交」也计入回收，有效率会掉到 80% 出头——数字好不好看，取决于分母怎么算。' },
+
+    s3846: { num:'38.46', unit:'%', name:'城市新客首购转化率',
+      def:'买过至少一次的人数 ÷ 有效样本 520。',
+      src:'样本表行为意向题 Q30（是否购买过），与渠道经历题交叉核对。',
+      rule:'「首购」按行为计，不按意愿计。问卷里另有「愿意尝试」的题，两者不能混。',
+      rip:'分母若只算「接触过产品的人」，转化率会升到 50% 以上。我坚持用全样本，因为转化率要反映真实漏斗。' },
+
+    s368: { num:'3.68', unit:'分', name:'文化信任的门槛值',
+      def:'低于这一分，首购概率从 58.3% 掉到 27.3%。',
+      src:'梯度提升树的 PDP 偏依赖曲线，5 折交叉验证（AUC 0.678±0.02）。',
+      rule:'读法是我定的：取曲线斜率变化最大处。模型不直接给门槛，它只给一条曲线。',
+      rip:'这是相关结构下的拐点，不是因果阈值；换 Logit 曲线更平缓，门槛会浮动约 ±0.2 分。所以只说「3.68 分附近」。' },
+
+    s617: { num:'0.617', unit:'', name:'首购意愿方程的解释力 R²',
+      def:'五个自变量加场景变量，能解释首购意愿 61.7% 的方差。',
+      src:'OLS 回归结果，results.json 中的 coef / rsq 字段。',
+      rule:'标准化系数与常规显著性检验；缺失值按列表删除，不做插补。',
+      rip:'R² 高不等于因果；样本是城市新客，结论不能外推到全部客群。' },
+
+    s2482: { num:'24.82', unit:'pp', name:'渠道首购率极差',
+      def:'门店体验 53.69% 与直播带货 28.87% 之间的差。',
+      src:'样本表渠道字段分组汇总，n=520。',
+      rule:'按「首次接触渠道」分组，不按复购渠道；同一人多渠道时取首次。',
+      rip:'这是分组比较不是实验——门店客本身可能就更想买。真正的净效应看「是否曾到店」：仅 1.87pp 且不显著。' },
+
+    s99: { num:'99', unit:'元', name:'Gabor-Granger 收益最优价',
+      def:'价格 × 接受率 最大的一点，接受率 65.8%。',
+      src:'价格梯度题 D，8 个价位（39—259 元）逐点询问。',
+      rule:'离散取最大，没做曲线平滑；相对收益 65.11。',
+      rip:'意愿数据不是成交数据，真实购买会受促销、赠品、货架位置干扰。所以我写「首购锚点」，不写「定价结论」。' },
+
+    s769: { num:'0.769', unit:'', name:'问卷整体信度 Cronbach α',
+      def:'39 个七点量表题的内部一致性。',
+      src:'13 个构念 × 各 3 题；用 Python 计算，结果存 results.json。',
+      rule:'按整体算一次、按分构念各算一次，两套都留底。',
+      rip:'0.7 只是刚过线；整体 α 被题量拉低，单看分构念（0.807—0.881）更能说明问题。两个都写，不挑好看的。' },
+
+    s513: { num:'0.513', unit:'', name:'文化信任对首购意愿的标准化系数 β',
+      def:'五个自变量里最高的一项，是功能价值（0.259）的 1.98 倍。',
+      src:'首购意愿方程回归结果，results.json。',
+      rule:'标准化系数，同一模型内比较；跨模型不可直接比大小。',
+      rip:'β 受共线性影响：功能价值与文化价值相关系数 0.62。排序可信，绝对值别当精确刻度读。' },
+
+    s1968: { num:'1.968', unit:'', name:'文化信任的比值比 OR',
+      def:'文化信任每提高一个单位，首购的几率约变为 1.97 倍。',
+      src:'二元 Logit 模型（McFadden R²=0.148，AUC=0.751）。',
+      rule:'因变量为是否首购；连续变量按原始刻度进入，未做分组化处理。',
+      rip:'Logit 的 OR 是「几率比」不是「概率比」；样本 520、事件数约 200，置信区间偏宽。' },
+
+    s18: { num:'18', unit:'题', name:'访谈提纲的主问题数量',
+      def:'18 道主问题，其中 4 道拆成 a/b/c，实际 24 问。',
+      src:'访谈提纲第三版，5 个模块对应「三层因素—认知中介—定位结果」模型。',
+      rule:'每题只问一件事；必问题（Q2/Q3/Q4/Q9/Q11/Q12）错开排列，避免连续追问让人设防。',
+      rip:'题量越少越容易跑完，但会漏掉边界条件；18 题是「45 分钟能问完」与「四个模块都覆盖」之间的折中。' },
+
+    s45: { num:'45', unit:'min', name:'访谈核心时长',
+      def:'核心 45 分钟，另留 10—15 分钟弹性，总计不超过 1 小时。',
+      src:'访谈执行记录；时间分配为伦理 2′ / 必问 33′ / 收束 3′ / 机动 7′。',
+      rule:'按模块配时，不按题配时——每题限时会逼人抢答，反而问不出东西。',
+      rip:'45 分钟是我按教师课间可支配时间估的，未做过预访谈校准；真实执行可能被前 5 分钟的寒暄吃掉。' }
+  };
+
+  var drawer = document.getElementById('traceDrawer'),
+      mask   = document.getElementById('traceMask'),
+      btn    = document.getElementById('traceBtn');
+
+  /* 13 个条目的顺序：按页面上出现的先后去重，抽屉里能顺着翻 */
+  var order = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.tr'), function (el) {
+    var id = el.getAttribute('data-t');
+    if (order.indexOf(id) === -1) order.push(id);     // 同一数字出现两次，只算一次
+  });
+  var cur = 0;                                        // 当前是第几条
+
+  /* 打开抽屉：把第 i 条填进四段文字（i 超出范围会自动首尾循环） */
+  function show(i) {
+    cur = (i + order.length) % order.length;
+    var d = T[order[cur]];
+    if (!d) return;
+    document.getElementById('tdNum').innerHTML = d.num + '<small>' + d.unit + '</small>';
+    document.getElementById('tdName').textContent = d.name;
+    document.getElementById('tdDef').textContent  = d.def;
+    document.getElementById('tdSrc').textContent  = d.src;
+    document.getElementById('tdRule').textContent = d.rule;
+    document.getElementById('tdRip').textContent  = d.rip;
+    document.getElementById('tdIdx').textContent  = (cur + 1) + ' / ' + order.length;
+    drawer.scrollTop = 0;                             // 换条目时回到抽屉顶部
+    drawer.classList.add('on');
+    mask.classList.add('on');
+    drawer.setAttribute('aria-hidden', 'false');
+    setTrace(true);                                   // 顺便点亮所有标记，并同步首屏按钮文字
+  }
+
+  /* 点某个标记：先算出它在顺序里的位置，再显示 */
+  function open(id) {
+    var i = order.indexOf(id);
+    show(i < 0 ? 0 : i);
+  }
+  /* 关闭抽屉 */
+  function close() {
+    drawer.classList.remove('on');
+    mask.classList.remove('on');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  /* 点击：标记点打开；点遮罩或 ✕ 关闭 */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.tr') : null;
+    if (t) { e.preventDefault(); open(t.getAttribute('data-t')); return; }
+    if (e.target === mask || e.target.closest('#tdClose')) close();
+  });
+
+  /* 切换「对质模式」：首屏入口与右下角按钮共用同一个开关 */
+  function setTrace(on) {
+    document.body.classList.toggle('trace', on);
+    btn.classList.toggle('on', on);
+    /* 首屏按钮的文字跟着状态变，否则开着还写「开启」会让人以为没生效 */
+    var t = document.getElementById('traceOnT');
+    if (t) t.textContent = on ? '关闭对质模式' : '开启对质模式';
+  }
+  btn.addEventListener('click', function () {
+    setTrace(!document.body.classList.contains('trace'));
+  });
+
+  /* 首屏那行提示里的入口按钮：很多人不会注意右下角，所以上面也给一个 */
+  var hintBtn = document.getElementById('traceOn');
+  if (hintBtn) {
+    hintBtn.addEventListener('click', function () {
+      setTrace(!document.body.classList.contains('trace'));
+    });
+  }
+
+  /* 抽屉里翻上一条 / 下一条 */
+  document.getElementById('tdPrev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('tdNext').addEventListener('click', function () { show(cur + 1); });
+
+  /* Esc 关闭；抽屉开着时，左右方向键也能翻 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (!drawer.classList.contains('on')) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft')  show(cur - 1);
+  });
+
+  /* 按钮上的计数用「去重后的数字个数」，和抽屉里的 n / N 一致；13 是标记处数，另写在首屏 */
+  document.getElementById('trCount').textContent = order.length;
+})();
+
+/* ============================================================
+   8) 三个小交互：都只为「读得更快」，不加动效、不改版式
+   8.1 岗位筛选：只看够得着 / 只看还差（被筛掉的只淡化）
+   8.2 导航高亮：滚到哪一节，顶部对应词条点亮
+   8.3 能力 ← 证据：点一条能力，下面换成它对应的经历
+   ============================================================ */
+(function () {
+
+  /* ---------- 8.1 岗位筛选 ---------- */
+  var fit = document.getElementById('fit');
+  var fbtns = document.querySelectorAll('#fitFilter .ff');
+  Array.prototype.forEach.call(fbtns, function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      // 先清掉上一种筛选，再按这次的加
+      fit.classList.remove('only-ok', 'only-gap');
+      if (f === 'ok')  fit.classList.add('only-ok');
+      if (f === 'gap') fit.classList.add('only-gap');
+      Array.prototype.forEach.call(fbtns, function (x) {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---------- 8.2 导航高亮 ---------- */
+  var links = document.querySelectorAll('.nav a');
+  var secs = [];
+  Array.prototype.forEach.call(links, function (a) {
+    secs.push(document.getElementById(a.getAttribute('href').slice(1)));
+  });
+  var navTick = false;
+  function markNav() {
+    navTick = false;
+    var y = window.pageYOffset + 150;        // 提前 150px 判定，滚到手感更顺
+    var idx = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    Array.prototype.forEach.call(links, function (a, i) {
+      a.classList.toggle('active', i === idx);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!navTick) { navTick = true; requestAnimationFrame(markNav); }
+  }, { passive: true });
+  window.addEventListener('resize', markNav);
+  markNav();
+
+  /* ---------- 8.3 能力 ← 证据 ---------- */
+  var sTabs = document.querySelectorAll('.sk-tab');
+  function pickSkill(i) {
+    Array.prototype.forEach.call(sTabs, function (t, j) {
+      var on = j === i;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var pane = document.getElementById(t.getAttribute('aria-controls'));
+      if (pane) pane.classList.toggle('on', on);
+    });
+  }
+  Array.prototype.forEach.call(sTabs, function (t, i) {
+    t.addEventListener('click', function () { pickSkill(i); });
+    // 选项卡之间可以用左右方向键换，跟浏览器 tab 的手感一致
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + sTabs.length) % sTabs.length;
+      sTabs[n].focus();
+      pickSkill(n);
+    });
+  });
+
+  /* ---------- 8.4 时间轴：点卡片展开下面的详情 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tl-item'), function (el) {
+    var t = el.querySelector('.tl-toggle-t');
+    var label = t ? t.textContent : '';
+    function toggle() {
+      var open = el.classList.toggle('open');
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (t) t.textContent = open ? '收起详情' : label;
+    }
+    el.addEventListener('click', toggle);
+    // 用键盘也能开：回车与空格是按钮的常规键，别让它们只滚动页面
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+})();
+
+/* ============================================================
+   9) 联系方式：邮箱点一下复制，电话点一下拨打
+      - 邮箱：优先用剪贴板 API；file:// 本地打开时该 API 不可用，
+        退回选中文本 + execCommand('copy')，两条路都失败就提示手动复制
+      - 电话：靠 tel: 链接，手机上直接唤起拨号盘，脚本不参与，
+        所以微信内置浏览器、页面打印版都能用
+   ============================================================ */
+(function () {
+  var toast = document.getElementById('toast');
+  var timer = null;
+
+  /* 成功：就在点击的那一行把文字换成「已复制」，1.4 秒后还原。
+     比弹浮层干净——不会盖住旁边的电话、也不会压在首屏正文上 */
+  function flash(el) {
+    if (!el || el.getAttribute('data-busy')) return;
+    el.setAttribute('data-busy', '1');
+    var old = el.innerHTML;
+    el.classList.add('copied');
+    el.textContent = '已复制';
+    setTimeout(function () {
+      el.innerHTML = old;
+      el.classList.remove('copied');
+      el.removeAttribute('data-busy');
+    }, 1400);
+  }
+
+  /* 失败：底部居中给一句提示 */
+  function ping(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+
+  /* 老办法复制：建一个看不见的文本框，选中、复制、删掉 */
+  function fallbackCopy(text, ok) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand('copy')) ok();
+      else ping('复制失败，请手动选中');
+    } catch (e) {
+      ping('复制失败，请手动选中');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copy(text, label, el) {
+    var ok = function () { flash(el); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () {
+        fallbackCopy(text, ok);
+      });
+    } else {
+      fallbackCopy(text, ok);
+    }
+  }
+
+  /* 只给带 data-copy 的元素绑复制；电话链接没有这个属性，走 tel: 直接拨号 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
+    el.addEventListener('click', function (e) {
+      var href = el.getAttribute('href') || '';
+      // 带 data-copy 的链接一律只复制：邮箱的 mailto 会打开邮件客户端、
+      // 微信那行的 tel: 会唤起拨号盘，都不是这里想要的动作
+      if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) e.preventDefault();
+      copy(el.getAttribute('data-copy'), el.getAttribute('data-label'), el);
+    });
+    // 键盘回车不用另绑：链接本身就会把回车转成 click，再绑一次会复制两遍
+  });
+})();
+</script>
+</body>
+</html>
